@@ -152,8 +152,8 @@ try {
     if (isDbConfigured()) {
         $pdo = getDbConnection();
         // Test prepared statement parameterization
-        $testStmt = $pdo->prepare("SELECT 1 as test_col WHERE :test_param = :test_param");
-        $testStmt->execute([':test_param' => 'security_barrier_test']);
+        $testStmt = $pdo->prepare("SELECT 1 as test_col WHERE :p1 = :p2");
+        $testStmt->execute([':p1' => 'security_barrier_test', ':p2' => 'security_barrier_test']);
         $res = $testStmt->fetch();
         $dbStatus = ($res && $res['test_col'] == 1);
         $dbMsg = 'Database connected with strict PDO Prepared Statement parameterization (emulate_prepares = false)';

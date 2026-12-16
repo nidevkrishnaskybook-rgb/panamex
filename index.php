@@ -2,7 +2,7 @@
 /**
  * Panamex Logistics Management OS
  * Main Application Entry Point
- * Hostinger PHP & MySQL Runtime with Cloudflare Edge Security
+ * PHP & MySQL Runtime with Cloudflare Edge Security
  */
 
 require_once __DIR__ . '/config/security.php';
@@ -18,10 +18,12 @@ if (!file_exists($configFile)) {
 
 $dbConfigured = true;
 $dbError = null;
+$sessionUserId = $_SESSION['panamex_current_user_id'] ?? null;
 
 try {
     require_once __DIR__ . '/config/db.php';
     $pdo = getDbConnection();
+    seedDefaultUsersIfEmpty($pdo);
 } catch (Exception $e) {
     $dbConfigured = false;
     $dbError = $e->getMessage();
@@ -34,10 +36,11 @@ $csrfToken = getCsrfToken();
 // Serve the main application
 $html = file_get_contents(__DIR__ . '/index.html');
 
-// Inject live database and security status variables
+// Inject live database, session, and security status variables
 $dbStatusScript = "<script>
   window.PANAMEX_PHP_BACKEND = true;
   window.PANAMEX_DB_CONNECTED = " . ($dbConfigured ? 'true' : 'false') . ";
+  window.PANAMEX_SESSION_USER_ID = " . json_encode($sessionUserId) . ";
   window.PANAMEX_SECURITY = {
     csrfToken: " . json_encode($csrfToken) . ",
     cloudflareWaf: " . ($cf['is_cloudflare'] ? 'true' : 'false') . ",

@@ -1,7 +1,7 @@
 <?php
 /**
  * Panamex Logistics Management OS - 1-Click Database Installer
- * Designed for Hostinger / Apache / Nginx PHP & MySQL environments
+ * Designed for Laragon / Apache / Nginx / Hostinger PHP & MySQL environments
  */
 
 error_reporting(E_ALL);
@@ -14,12 +14,12 @@ $error = null;
 $success = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $dbHost = trim($_POST['db_host'] ?? 'localhost');
+    $dbHost = trim($_POST['db_host'] ?? '127.0.0.1');
     $dbPort = trim($_POST['db_port'] ?? '3306');
-    $dbName = trim($_POST['db_name'] ?? '');
-    $dbUser = trim($_POST['db_user'] ?? '');
+    $dbName = trim($_POST['db_name'] ?? 'panamex_db');
+    $dbUser = trim($_POST['db_user'] ?? 'root');
     $dbPass = trim($_POST['db_pass'] ?? '');
-    
+
     $adminName = trim($_POST['admin_name'] ?? 'Captain David Vagi');
     $adminEmail = trim($_POST['admin_email'] ?? 'd.vagi@panamex.com.pg');
     $adminPass = trim($_POST['admin_pass'] ?? 'admin123');
@@ -28,43 +28,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Please fill in all required database details (Database Name & Username).";
     } else {
         try {
-            // 1. Test PDO connection
-            $dsn = "mysql:host={$dbHost};port={$dbPort};dbname={$dbName};charset=utf8mb4";
+            // 1. Connect to MySQL server & create database if missing
+            $serverDsn = "mysql:host={$dbHost};port={$dbPort};charset=utf8mb4";
+            $serverPdo = new PDO($serverDsn, $dbUser, $dbPass, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+            ]);
+            $safeDbName = str_replace('`', '', $dbName);
+            $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `{$safeDbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
+            // 2. Connect to target database
+            $dsn = "mysql:host={$dbHost};port={$dbPort};dbname={$safeDbName};charset=utf8mb4";
             $pdo = new PDO($dsn, $dbUser, $dbPass, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
             ]);
 
-            // 2. Read and execute database/schema.sql
+            // 3. Execute database/schema.sql
             if (!file_exists($schemaFile)) {
                 throw new Exception("schema.sql file not found at " . htmlspecialchars($schemaFile));
             }
             $sql = file_get_contents($schemaFile);
             $pdo->exec($sql);
 
-            // 2.1 Schema auto-migration: Ensure new security audit columns exist if table was already created
-            try {
-                $cols = $pdo->query("SHOW COLUMNS FROM audit_logs LIKE 'ip_address'")->fetchAll();
-                if (empty($cols)) {
-                    $pdo->exec("ALTER TABLE audit_logs 
-                        ADD COLUMN `user_role` VARCHAR(32) DEFAULT NULL AFTER `user_name`,
-                        ADD COLUMN `ip_address` VARCHAR(45) DEFAULT NULL AFTER `user_role`,
-                        ADD COLUMN `user_agent` VARCHAR(255) DEFAULT NULL AFTER `ip_address`,
-                        ADD COLUMN `cf_ray` VARCHAR(64) DEFAULT NULL AFTER `user_agent`,
-                        ADD COLUMN `cf_country` VARCHAR(8) DEFAULT NULL AFTER `cf_ray`");
-                }
-            } catch (Exception $ign) {
-                // Ignore if already altered or not supported
-            }
+            require_once __DIR__ . '/config/db.php';
+            ensureSchemaUpToDate($pdo);
 
-            // 3. Insert or update default users
+            // 4. Upsert default users with secure hashed passwords
             $initialUsers = [
                 [
                     'id' => 'usr_admin',
                     'username' => 'admin',
                     'name' => $adminName,
                     'email' => $adminEmail,
-                    'password' => $adminPass,
+                    'password' => password_hash($adminPass !== '' ? $adminPass : 'admin123', PASSWORD_DEFAULT),
                     'role' => 'admin',
                     'active' => 1,
                     'memoji' => '🧔🏻‍♂️'
@@ -74,20 +71,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'username' => 'manager',
                     'name' => 'Sarah Kila (Shipping Lead)',
                     'email' => 's.kila@panamex.com.pg',
-                    'password' => 'manager123',
+                    'password' => password_hash('manager123', PASSWORD_DEFAULT),
                     'role' => 'manager',
                     'active' => 1,
-                    'memoji' => '👩🏽‍💼'
+                    'memoji' => '👩🏼‍💼'
                 ],
                 [
-                    'id' => 'usr_yard',
-                    'username' => 'yard',
-                    'name' => 'John Auka (Yard Officer)',
-                    'email' => 'j.auka@panamex.com.pg',
-                    'password' => 'yard123',
-                    'role' => 'yard_staff',
+                    'id' => 'usr_staff',
+                    'username' => 'staff',
+                    'name' => 'Peter Kaupa (Yard Ops)',
+                    'email' => 'p.kaupa@panamex.com.pg',
+                    'password' => password_hash('staff123', PASSWORD_DEFAULT),
+                    'role' => 'staff',
                     'active' => 1,
-                    'memoji' => '👷🏾‍♂️'
+                    'memoji' => '👨🏾‍💻'
                 ]
             ];
 
@@ -101,6 +98,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     active = VALUES(active)");
 
             foreach ($initialUsers as $u) {
+                $safeRaw = $u;
+                unset($safeRaw['password']);
                 $userStmt->execute([
                     ':id' => $u['id'],
                     ':username' => $u['username'],
@@ -110,11 +109,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':role' => $u['role'],
                     ':active' => $u['active'],
                     ':memoji' => $u['memoji'],
-                    ':raw_data' => json_encode($u, JSON_UNESCAPED_UNICODE)
+                    ':raw_data' => json_encode($safeRaw, JSON_UNESCAPED_UNICODE)
                 ]);
             }
 
-            // 4. Write config/config.php
+            // 5. Write config/config.php
             if (!is_dir(__DIR__ . '/config')) {
                 mkdir(__DIR__ . '/config', 0755, true);
             }
@@ -122,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $configContent = "<?php\n/**\n * Panamex Database Config\n * Auto-generated by install.php on " . date('Y-m-d H:i:s') . "\n */\nreturn " . var_export([
                 'db_host' => $dbHost,
                 'db_port' => $dbPort,
-                'db_name' => $dbName,
+                'db_name' => $safeDbName,
                 'db_user' => $dbUser,
                 'db_pass' => $dbPass,
                 'charset' => 'utf8mb4'
@@ -143,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panamex Logistics OS - 1-Click Database Setup</title>
+<title>Panamex Logistics OS — PHP &amp; MySQL Installer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -151,8 +150,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #09131C;
-    color: #E2E8F0;
+    background: radial-gradient(circle at 18% 12%, rgba(200, 37, 87, 0.16) 0%, rgba(122, 13, 50, 0.08) 38%, #0E0E11 75%);
+    color: #F4F4F6;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -161,13 +160,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     padding: 24px 16px;
   }
   .card {
-    background: #11202D;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 14px;
+    background: rgba(23, 23, 28, 0.92);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 24px;
     width: 100%;
     max-width: 580px;
     padding: 32px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    box-shadow: 0 28px 60px rgba(0,0,0,0.55);
   }
   .brand-header {
     display: flex;
@@ -175,125 +174,115 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     gap: 14px;
     margin-bottom: 24px;
     padding-bottom: 18px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
   }
   .brand-logo {
-    width: 44px;
-    height: 44px;
-    background: #10B981;
-    border-radius: 10px;
+    width: 46px;
+    height: 46px;
+    background: radial-gradient(circle at 28% 28%, rgba(200, 37, 87, 0.22), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #FFFFFF;
-    font-size: 22px;
-    font-weight: 800;
   }
   .brand-title h1 {
     font-size: 18px;
-    font-weight: 800;
-    color: #FFFFFF;
+    font-weight: 700;
+    color: #F4F5F3;
+    letter-spacing: -0.02em;
   }
   .brand-title p {
-    font-size: 11.5px;
-    color: #94A3B8;
+    font-size: 12px;
+    color: #92968F;
+    margin-top: 2px;
   }
   .alert-error {
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid #EF4444;
+    background: rgba(242, 118, 107, 0.15);
+    border: 1px solid rgba(242, 118, 107, 0.35);
     color: #FCA5A5;
     padding: 12px 14px;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 12px;
     margin-bottom: 20px;
     line-height: 1.4;
   }
   .alert-success {
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid #10B981;
-    color: #6EE7B7;
-    padding: 16px;
-    border-radius: 8px;
+    background: rgba(200, 37, 87, 0.14);
+    border: 1px solid rgba(200, 37, 87, 0.35);
+    color: #F9A8BF;
+    padding: 18px;
+    border-radius: 16px;
     font-size: 13px;
     margin-bottom: 20px;
     text-align: center;
   }
-  .form-group {
-    margin-bottom: 16px;
-  }
+  .form-group { margin-bottom: 14px; }
   .form-group label {
     display: block;
     font-size: 11px;
     font-weight: 700;
-    color: #94A3B8;
+    color: #92968F;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 6px;
   }
   .form-group input {
     width: 100%;
-    background: #09131C;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 8px;
+    background: rgba(18, 20, 18, 0.85);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
     padding: 10px 14px;
-    color: #FFFFFF;
+    color: #F4F5F3;
     font-size: 13px;
     font-family: inherit;
     outline: none;
     transition: border-color 0.2s;
   }
-  .form-group input:focus {
-    border-color: #10B981;
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 12px;
-  }
+  .form-group input:focus { border-color: #C82557; }
+  .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
   .section-tag {
     font-size: 11px;
-    font-weight: 800;
-    color: #10B981;
+    font-weight: 700;
+    color: #E86A8D;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    margin-top: 20px;
+    margin-top: 18px;
     margin-bottom: 12px;
     display: block;
   }
   .btn-submit {
     width: 100%;
-    background: #10B981;
+    background: linear-gradient(135deg, #C82557 0%, #8A0F38 100%);
     color: #FFFFFF;
     border: none;
-    padding: 12px 20px;
+    padding: 13px 20px;
     font-size: 14px;
-    font-weight: 800;
-    border-radius: 8px;
+    font-weight: 700;
+    border-radius: 999px;
     cursor: pointer;
     margin-top: 10px;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.15s;
   }
-  .btn-submit:hover {
-    background: #059669;
-  }
+  .btn-submit:hover { background: linear-gradient(135deg, #DE3B6E 0%, #9E1442 100%); transform: translateY(-1px); }
   .btn-launch {
     display: inline-block;
-    background: #10B981;
+    background: linear-gradient(135deg, #C82557 0%, #8A0F38 100%);
     color: #FFFFFF;
     text-decoration: none;
-    padding: 12px 28px;
-    font-size: 14px;
-    font-weight: 800;
-    border-radius: 8px;
+    padding: 11px 26px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 999px;
     margin-top: 14px;
   }
   .hint-box {
     background: rgba(255,255,255,0.03);
     border: 1px dashed rgba(255,255,255,0.1);
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 11px;
-    color: #94A3B8;
+    color: #92968F;
     margin-top: 18px;
     line-height: 1.5;
   }
@@ -303,17 +292,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="card">
   <div class="brand-header">
-    <div class="brand-logo">P</div>
+    <div class="brand-logo">
+      <svg width="28" height="28" viewBox="0 0 100 100">
+        <path fill="#C82557" d="M 33.1 64.1 A 22 22 0 0 1 57.5 29.3 L 55.0 36.4 L 68.7 29.2 L 64.2 11.0 L 61.6 18.0 A 34 34 0 0 0 16.5 44.0 L 6.0 44.0 L 6.0 56.0 L 16.5 56.0 A 34 34 0 0 0 24.0 71.9 Z" />
+        <path fill="#F4F5F3" d="M 33.1 64.1 A 22 22 0 0 1 57.5 29.3 L 55.0 36.4 L 68.7 29.2 L 64.2 11.0 L 61.6 18.0 A 34 34 0 0 0 16.5 44.0 L 6.0 44.0 L 6.0 56.0 L 16.5 56.0 A 34 34 0 0 0 24.0 71.9 Z" transform="rotate(180 50 50)" />
+      </svg>
+    </div>
     <div class="brand-title">
       <h1>Panamex Logistics Management OS</h1>
-      <p>Hostinger &amp; MySQL 1-Click Environment Setup</p>
+      <p>PHP 8 &amp; MySQL 1-Click Database Installer</p>
     </div>
   </div>
 
   <?php if ($success): ?>
     <div class="alert-success">
-      <h3 style="font-size: 16px; margin-bottom: 6px;">🎉 Installation Completed Successfully!</h3>
-      <p style="color: #A7F3D0; font-size: 12px;">Database tables created, initial admin user initialized, and <code>config/config.php</code> written.</p>
+      <h3 style="font-size: 16px; margin-bottom: 6px;">Installation Completed Successfully</h3>
+      <p style="color: #F4F4F6; font-size: 12px;">MySQL schema created, default users seeded with hashed passwords, and <code>config/config.php</code> updated.</p>
       <div style="margin-top: 12px;">
         <a href="index.php" class="btn-launch">Launch Panamex System &rarr;</a>
       </div>
@@ -325,21 +319,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <strong>Error:</strong> <?php echo htmlspecialchars($error); ?>
       </div>
     <?php elseif ($isInstalled): ?>
-      <div style="background: rgba(59, 130, 246, 0.12); border: 1px solid #3B82F6; color: #93C5FD; padding: 12px 14px; border-radius: 8px; font-size: 12px; margin-bottom: 20px;">
-        <strong>Notice:</strong> Panamex is already installed and connected. Submitting below will re-check and update database credentials.
+      <div style="background: rgba(142, 197, 252, 0.12); border: 1px solid rgba(142, 197, 252, 0.3); color: #8EC5FC; padding: 12px 14px; border-radius: 12px; font-size: 12px; margin-bottom: 20px;">
+        <strong>Notice:</strong> Panamex is already installed. Submitting below will test, migrate, and update database credentials.
         <div style="margin-top: 8px;">
-          <a href="index.php" style="color: #60A5FA; font-weight: 700;">&rarr; Go directly to Panamex Login</a>
+          <a href="index.php" style="color: #E86A8D; font-weight: 700;">&rarr; Go directly to Panamex Login</a>
         </div>
       </div>
     <?php endif; ?>
 
     <form method="POST">
-      <span class="section-tag">1. Hostinger MySQL Database Settings</span>
-      
+      <span class="section-tag">1. MySQL Database Settings</span>
+
       <div class="form-row">
         <div class="form-group">
           <label>MySQL Host</label>
-          <input type="text" name="db_host" value="<?php echo htmlspecialchars($_POST['db_host'] ?? 'localhost'); ?>" required>
+          <input type="text" name="db_host" value="<?php echo htmlspecialchars($_POST['db_host'] ?? '127.0.0.1'); ?>" required>
         </div>
         <div class="form-group">
           <label>Port</label>
@@ -348,18 +342,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
 
       <div class="form-group">
-        <label>Database Name (from Hostinger hPanel)</label>
-        <input type="text" name="db_name" placeholder="e.g. u123456789_panamex" value="<?php echo htmlspecialchars($_POST['db_name'] ?? ''); ?>" required>
+        <label>Database Name</label>
+        <input type="text" name="db_name" placeholder="e.g. panamex_db" value="<?php echo htmlspecialchars($_POST['db_name'] ?? 'panamex_db'); ?>" required>
       </div>
 
       <div class="form-group">
         <label>Database Username</label>
-        <input type="text" name="db_user" placeholder="e.g. u123456789_panamex_user" value="<?php echo htmlspecialchars($_POST['db_user'] ?? ''); ?>" required>
+        <input type="text" name="db_user" placeholder="e.g. root" value="<?php echo htmlspecialchars($_POST['db_user'] ?? 'root'); ?>" required>
       </div>
 
       <div class="form-group">
         <label>Database Password</label>
-        <input type="password" name="db_pass" placeholder="Database user password" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>">
+        <input type="password" name="db_pass" placeholder="Leave blank for local Laragon/XAMPP root" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>">
       </div>
 
       <span class="section-tag">2. Admin User Credentials</span>
@@ -383,7 +377,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
     <div class="hint-box">
-      <strong>Hostinger Tip:</strong> In Hostinger hPanel &rarr; <em>Databases</em> &rarr; <em>MySQL Databases</em>, create a new database &amp; user. Then copy the exact Database Name, Username, and Password into the form above.
+      <strong>Local / Hostinger Tip:</strong> Creates the database automatically if permissions allow, applies <code>database/schema.sql</code>, and saves credentials to <code>config/config.php</code>.
     </div>
 
   <?php endif; ?>
