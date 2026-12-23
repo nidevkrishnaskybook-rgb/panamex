@@ -1,0 +1,42 @@
+# ============================================================
+# Panamex Logistics Management OS — Hostinger Apache/LiteSpeed Rules
+# ============================================================
+
+# Always boot through index.php (never serve raw index.html over PHP)
+DirectoryIndex index.php
+
+# Disable directory listing
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force direct requests to /index.html through index.php so DB/CSRF/Session are injected
+    RewriteRule ^index\.html$ index.php [L,R=301]
+
+    # Block direct web access to internal directories & sensitive/dev files
+    RewriteRule ^(config|database|client_reference|\.git|\.github|\.vercel)/ - [F,L]
+    RewriteRule ^(\.gitignore|\.vercelignore|vercel\.json|local-server\.cjs|README\.md)$ - [F,L]
+</IfModule>
+
+# Block sensitive file extensions
+<FilesMatch "\.(sql|bak|log|ini|env|cjs|md|zip)$">
+    <IfModule authz_core_module>
+        Require all denied
+    </IfModule>
+    <IfModule !authz_core_module>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Keep HTML/PHP entry points fresh while caching images
+<IfModule mod_headers.c>
+    <FilesMatch "\.(php|html)$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+</IfModule>
+
+# Enable GZIP compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>

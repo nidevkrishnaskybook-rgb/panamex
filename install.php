@@ -28,28 +28,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Please fill in all required database details (Database Name & Username).";
     } else {
         try {
-            // 1. Connect to MySQL server & create database if missing
-            $serverDsn = "mysql:host={$dbHost};port={$dbPort};charset=utf8mb4";
-            $serverPdo = new PDO($serverDsn, $dbUser, $dbPass, [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-            ]);
             $safeDbName = str_replace('`', '', $dbName);
-            $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `{$safeDbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-
-            // 2. Connect to target database
             $dsn = "mysql:host={$dbHost};port={$dbPort};dbname={$safeDbName};charset=utf8mb4";
-            $pdo = new PDO($dsn, $dbUser, $dbPass, [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-            ]);
+            try {
+                // 1. Try direct DB connection first (standard on Hostinger shared MySQL)
+                $pdo = new PDO($dsn, $dbUser, $dbPass, [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+                ]);
+            } catch (PDOException $connectEx) {
+                // 2. If local MySQL says Unknown Database (1049), create it automatically
+                if (strpos($connectEx->getMessage(), '1049') !== false || $connectEx->getCode() == 1049) {
+                    $serverDsn = "mysql:host={$dbHost};port={$dbPort};charset=utf8mb4";
+                    $serverPdo = new PDO($serverDsn, $dbUser, $dbPass, [
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+                    ]);
+                    $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `{$safeDbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                    $pdo = new PDO($dsn, $dbUser, $dbPass, [
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+                    ]);
+                } else {
+                    throw $connectEx;
+                }
+            }
 
-            // 3. Execute database/schema.sql
+            // 3. Execute database/schema.sql statement-by-statement for strict MariaDB/MySQL compatibility
             if (!file_exists($schemaFile)) {
                 throw new Exception("schema.sql file not found at " . htmlspecialchars($schemaFile));
             }
             $sql = file_get_contents($schemaFile);
-            $pdo->exec($sql);
+            $lines = preg_split('/\R/', $sql);
+            $cleanLines = [];
+            foreach ($lines as $line) {
+                $trimmed = ltrim($line);
+                if (strpos($trimmed, '--') === 0 || $trimmed === '') continue;
+                $cleanLines[] = $line;
+            }
+            $statements = array_filter(array_map('trim', explode(';', implode("\n", $cleanLines))));
+            foreach ($statements as $stmtSql) {
+                if ($stmtSql !== '') {
+                    $pdo->exec($stmtSql);
+                }
+            }
 
             require_once __DIR__ . '/config/db.php';
             ensureSchemaUpToDate($pdo);
@@ -127,7 +149,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'charset' => 'utf8mb4'
             ], true) . ";\n";
 
-            file_put_contents($configFile, $configContent);
+            if (@file_put_contents($configFile, $configContent) === false) {
+                throw new Exception("Database tables were created, but could not write config/config.php. Please set permissions on /config/ to 755.");
+            }
             $success = true;
             $isInstalled = true;
 
@@ -332,8 +356,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div class="form-row">
         <div class="form-group">
-          <label>MySQL Host</label>
-          <input type="text" name="db_host" value="<?php echo htmlspecialchars($_POST['db_host'] ?? '127.0.0.1'); ?>" required>
+          <label>MySQL Host (Hostinger default: localhost)</label>
+          <input type="text" name="db_host" value="<?php echo htmlspecialchars($_POST['db_host'] ?? 'localhost'); ?>" required>
         </div>
         <div class="form-group">
           <label>Port</label>
@@ -342,18 +366,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
 
       <div class="form-group">
-        <label>Database Name</label>
-        <input type="text" name="db_name" placeholder="e.g. panamex_db" value="<?php echo htmlspecialchars($_POST['db_name'] ?? 'panamex_db'); ?>" required>
+        <label>Database Name (from Hostinger hPanel)</label>
+        <input type="text" name="db_name" placeholder="e.g. u123456789_panamex" value="<?php echo htmlspecialchars($_POST['db_name'] ?? ''); ?>" required>
       </div>
 
       <div class="form-group">
-        <label>Database Username</label>
-        <input type="text" name="db_user" placeholder="e.g. root" value="<?php echo htmlspecialchars($_POST['db_user'] ?? 'root'); ?>" required>
+        <label>Database Username (from Hostinger hPanel)</label>
+        <input type="text" name="db_user" placeholder="e.g. u123456789_user" value="<?php echo htmlspecialchars($_POST['db_user'] ?? ''); ?>" required>
       </div>
 
       <div class="form-group">
         <label>Database Password</label>
-        <input type="password" name="db_pass" placeholder="Leave blank for local Laragon/XAMPP root" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>">
+        <input type="password" name="db_pass" placeholder="Enter your Hostinger MySQL password" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>">
       </div>
 
       <span class="section-tag">2. Admin User Credentials</span>

@@ -1,11 +1,8 @@
 .vercel
 panamex_proposal_old_backup.html
-
+config/config.php
+hostinger_deploy/
 *.bak
 *.backup.html
 *.zip
 client_reference/
-
-.vercel
-panamex_proposal_old_backup.html
-
