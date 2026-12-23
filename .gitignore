@@ -1,6 +1,6 @@
 .vercel
 panamex_proposal_old_backup.html
-config/config.php
+config/config.local.php
 hostinger_deploy/
 *.bak
 *.backup.html

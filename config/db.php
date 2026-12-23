@@ -1,7 +1,7 @@
 <?php
 /**
  * Panamex Logistics Management OS
- * Database Connection, Auto-Migration & Seed Helpers
+ * Database Connection, Auto-Schema Provisioning & Seed Helpers
  */
 
 if (!function_exists('getDbConfigFile')) {
@@ -15,7 +15,10 @@ if (!function_exists('isDbConfigured')) {
         $file = getDbConfigFile();
         if (!file_exists($file)) return false;
         $cfg = include $file;
-        return is_array($cfg) && !empty($cfg['db_name']) && !empty($cfg['db_user']);
+        return is_array($cfg)
+            && !empty($cfg['db_name'])
+            && !empty($cfg['db_user'])
+            && (($cfg['db_pass'] ?? '') !== 'PUT_YOUR_MYSQL_PASSWORD_HERE');
     }
 }
 
@@ -26,22 +29,25 @@ if (!function_exists('getDbConnection')) {
 
         $file = getDbConfigFile();
         if (!file_exists($file)) {
-            throw new Exception("Database configuration file not found. Please run install.php first.");
+            throw new Exception("Database configuration file not found (config/config.php).");
         }
 
         $cfg = include $file;
         if (!is_array($cfg) || empty($cfg['db_name'])) {
-            throw new Exception("Invalid database configuration. Please re-run install.php.");
+            throw new Exception("Invalid database configuration in config/config.php.");
         }
 
         $host = !empty($cfg['db_host']) ? $cfg['db_host'] : 'localhost';
+        $fallbackHost = !empty($cfg['db_fallback_host']) ? $cfg['db_fallback_host'] : null;
         $port = !empty($cfg['db_port']) ? $cfg['db_port'] : '3306';
         $dbname = $cfg['db_name'];
         $user = $cfg['db_user'];
         $pass = isset($cfg['db_pass']) ? $cfg['db_pass'] : '';
         $charset = !empty($cfg['charset']) ? $cfg['charset'] : 'utf8mb4';
 
-        $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset={$charset}";
+        if ($pass === 'PUT_YOUR_MYSQL_PASSWORD_HERE') {
+            throw new Exception("Set your Hostinger MySQL password in config/config.php (or config/config.local.php).");
+        }
 
         $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -50,13 +56,24 @@ if (!function_exists('getDbConnection')) {
             PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES {$charset} COLLATE {$charset}_unicode_ci"
         ];
 
-        try {
-            $pdo = new PDO($dsn, $user, $pass, $options);
-            ensureSchemaUpToDate($pdo);
-            return $pdo;
-        } catch (PDOException $e) {
-            throw new Exception("Database Connection Error: " . $e->getMessage());
+        $hostsToTry = [$host];
+        if ($fallbackHost && $fallbackHost !== $host) {
+            $hostsToTry[] = $fallbackHost;
         }
+
+        $lastException = null;
+        foreach ($hostsToTry as $tryHost) {
+            try {
+                $dsn = "mysql:host={$tryHost};port={$port};dbname={$dbname};charset={$charset}";
+                $pdo = new PDO($dsn, $user, $pass, $options);
+                ensureSchemaUpToDate($pdo);
+                return $pdo;
+            } catch (PDOException $e) {
+                $lastException = $e;
+            }
+        }
+
+        throw new Exception("Database Connection Error: " . ($lastException ? $lastException->getMessage() : 'Connection failed'));
     }
 }
 
@@ -67,6 +84,29 @@ if (!function_exists('ensureSchemaUpToDate')) {
         $checked = true;
 
         try {
+            // Auto-provision full schema if database is empty (no install.php needed)
+            $hasUsers = $pdo->query("SHOW TABLES LIKE 'users'")->fetchColumn();
+            $hasContainers = $pdo->query("SHOW TABLES LIKE 'containers'")->fetchColumn();
+            if (!$hasUsers || !$hasContainers) {
+                $schemaFile = __DIR__ . '/../database/schema.sql';
+                if (file_exists($schemaFile)) {
+                    $sql = file_get_contents($schemaFile);
+                    $lines = preg_split('/\R/', $sql);
+                    $cleanLines = [];
+                    foreach ($lines as $line) {
+                        $trimmed = ltrim($line);
+                        if (strpos($trimmed, '--') === 0 || $trimmed === '') continue;
+                        $cleanLines[] = $line;
+                    }
+                    $statements = array_filter(array_map('trim', explode(';', implode("\n", $cleanLines))));
+                    foreach ($statements as $stmtSql) {
+                        if ($stmtSql !== '') {
+                            $pdo->exec($stmtSql);
+                        }
+                    }
+                }
+            }
+
             // Ensure email_notifications table exists
             $pdo->exec("CREATE TABLE IF NOT EXISTS `email_notifications` (
                 `id` VARCHAR(64) NOT NULL,
@@ -107,7 +147,7 @@ if (!function_exists('ensureSchemaUpToDate')) {
                 $pdo->exec("ALTER TABLE `containers` " . implode(', ', $alters));
             }
         } catch (Exception $e) {
-            // Non-fatal if tables aren't created yet (e.g. during install.php)
+            // Non-fatal
         }
     }
 }
