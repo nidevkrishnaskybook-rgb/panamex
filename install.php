@@ -172,9 +172,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background-color: #0E0E11; }
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: radial-gradient(circle at 18% 12%, rgba(200, 37, 87, 0.16) 0%, rgba(122, 13, 50, 0.08) 38%, #0E0E11 75%);
+    background-color: #0E0E11;
+    background-image: radial-gradient(circle at 18% 12%, rgba(200, 37, 87, 0.16) 0%, rgba(122, 13, 50, 0.08) 38%, #0E0E11 75%);
     color: #F4F4F6;
     min-height: 100vh;
     display: flex;
