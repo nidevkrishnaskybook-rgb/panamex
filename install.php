@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dbPort = trim($_POST['db_port'] ?? '3306');
     $dbName = trim($_POST['db_name'] ?? 'panamex_db');
     $dbUser = trim($_POST['db_user'] ?? 'root');
-    $dbPass = trim($_POST['db_pass'] ?? '');
+    $dbPass = $_POST['db_pass'] ?? '';
 
     $adminName = trim($_POST['admin_name'] ?? 'Captain David Vagi');
     $adminEmail = trim($_POST['admin_email'] ?? 'd.vagi@panamex.com.pg');
@@ -387,7 +387,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div class="form-group">
         <label>Database Password</label>
-        <input type="password" name="db_pass" placeholder="Enter your Hostinger MySQL password" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>" autofocus required>
+        <div style="position:relative;display:flex;align-items:center;">
+          <input type="password" id="dbPassInput" name="db_pass" placeholder="Enter your Hostinger MySQL password" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>" style="padding-right:64px;" autofocus required>
+          <button type="button" onclick="var i=document.getElementById('dbPassInput');var show=i.type==='password';i.type=show?'text':'password';this.textContent=show?'Hide':'Show';" style="position:absolute;right:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#F4F4F6;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer;">Show</button>
+        </div>
       </div>
 
       <span class="section-tag">2. Admin User Credentials</span>
