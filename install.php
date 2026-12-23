@@ -14,7 +14,7 @@ $error = null;
 $success = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $dbHost = trim($_POST['db_host'] ?? '127.0.0.1');
+    $dbHost = trim($_POST['db_host'] ?? 'srv1948.hstgr.io');
     $dbPort = trim($_POST['db_port'] ?? '3306');
     $dbName = trim($_POST['db_name'] ?? 'panamex_db');
     $dbUser = trim($_POST['db_user'] ?? 'root');
@@ -29,29 +29,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             $safeDbName = str_replace('`', '', $dbName);
-            $dsn = "mysql:host={$dbHost};port={$dbPort};dbname={$safeDbName};charset=utf8mb4";
-            try {
-                // 1. Try direct DB connection first (standard on Hostinger shared MySQL)
-                $pdo = new PDO($dsn, $dbUser, $dbPass, [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-                ]);
-            } catch (PDOException $connectEx) {
-                // 2. If local MySQL says Unknown Database (1049), create it automatically
-                if (strpos($connectEx->getMessage(), '1049') !== false || $connectEx->getCode() == 1049) {
-                    $serverDsn = "mysql:host={$dbHost};port={$dbPort};charset=utf8mb4";
-                    $serverPdo = new PDO($serverDsn, $dbUser, $dbPass, [
-                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-                    ]);
-                    $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `{$safeDbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-                    $pdo = new PDO($dsn, $dbUser, $dbPass, [
-                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-                    ]);
-                } else {
-                    throw $connectEx;
+            $pdoOpts = [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+            ];
+            $hostsToTry = [$dbHost];
+            if ($dbHost !== 'localhost' && $dbHost !== '127.0.0.1') {
+                $hostsToTry[] = 'localhost';
+            }
+
+            $pdo = null;
+            $lastEx = null;
+            foreach ($hostsToTry as $tryHost) {
+                $tryDsn = "mysql:host={$tryHost};port={$dbPort};dbname={$safeDbName};charset=utf8mb4";
+                try {
+                    $pdo = new PDO($tryDsn, $dbUser, $dbPass, $pdoOpts);
+                    $dbHost = $tryHost;
+                    break;
+                } catch (PDOException $connectEx) {
+                    $lastEx = $connectEx;
+                    if (strpos($connectEx->getMessage(), '1049') !== false || $connectEx->getCode() == 1049) {
+                        $serverDsn = "mysql:host={$tryHost};port={$dbPort};charset=utf8mb4";
+                        $serverPdo = new PDO($serverDsn, $dbUser, $dbPass, $pdoOpts);
+                        $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `{$safeDbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                        $pdo = new PDO($tryDsn, $dbUser, $dbPass, $pdoOpts);
+                        $dbHost = $tryHost;
+                        break;
+                    }
                 }
+            }
+            if (!$pdo) {
+                throw $lastEx ?: new Exception("Unable to connect to MySQL.");
             }
 
             // 3. Execute database/schema.sql statement-by-statement for strict MariaDB/MySQL compatibility
@@ -358,8 +366,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div class="form-row">
         <div class="form-group">
-          <label>MySQL Host (Hostinger default: localhost)</label>
-          <input type="text" name="db_host" value="<?php echo htmlspecialchars($_POST['db_host'] ?? 'localhost'); ?>" required>
+          <label>MySQL Host (Hostinger Server / localhost fallback)</label>
+          <input type="text" name="db_host" value="<?php echo htmlspecialchars($_POST['db_host'] ?? 'srv1948.hstgr.io'); ?>" required>
         </div>
         <div class="form-group">
           <label>Port</label>
@@ -369,17 +377,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div class="form-group">
         <label>Database Name (from Hostinger hPanel)</label>
-        <input type="text" name="db_name" placeholder="e.g. u123456789_panamex" value="<?php echo htmlspecialchars($_POST['db_name'] ?? ''); ?>" required>
+        <input type="text" name="db_name" placeholder="e.g. u639629121_panamex" value="<?php echo htmlspecialchars($_POST['db_name'] ?? 'u639629121_panamex'); ?>" required>
       </div>
 
       <div class="form-group">
         <label>Database Username (from Hostinger hPanel)</label>
-        <input type="text" name="db_user" placeholder="e.g. u123456789_user" value="<?php echo htmlspecialchars($_POST['db_user'] ?? ''); ?>" required>
+        <input type="text" name="db_user" placeholder="e.g. u639629121_panamexmain" value="<?php echo htmlspecialchars($_POST['db_user'] ?? 'u639629121_panamexmain'); ?>" required>
       </div>
 
       <div class="form-group">
         <label>Database Password</label>
-        <input type="password" name="db_pass" placeholder="Enter your Hostinger MySQL password" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>">
+        <input type="password" name="db_pass" placeholder="Enter your Hostinger MySQL password" value="<?php echo htmlspecialchars($_POST['db_pass'] ?? ''); ?>" autofocus required>
       </div>
 
       <span class="section-tag">2. Admin User Credentials</span>
