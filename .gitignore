@@ -6,3 +6,4 @@ hostinger_deploy/
 *.backup.html
 *.zip
 client_reference/
+panamex_database_export.sql

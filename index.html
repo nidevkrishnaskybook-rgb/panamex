@@ -14,6 +14,8 @@
     }
     var bg = localStorage.getItem('panamex-bg-style-v1') || 'aurora';
     document.documentElement.setAttribute('data-bg', bg);
+    var ct = localStorage.getItem('panamex-color-theme-v1') || 'crimson';
+    document.documentElement.setAttribute('data-color-theme', ct);
   } catch(e){}
 })();
 </script>
@@ -141,6 +143,170 @@
   --ambient-glow-2: rgba(122, 13, 50, 0.10);
   --ambient-glow-3: rgba(255, 255, 255, 0.03);
   --card-blur: 20px;
+}
+
+/* Color Accent Themes (Dark + Light Adaptive) */
+:root[data-color-theme="ocean"][data-theme="dark"],
+:root[data-color-theme="ocean"] body.dark-theme,
+body.dark-theme[data-color-theme="ocean"] {
+  --lime: #2563EB;
+  --lime-strong: #3B82F6;
+  --lime-dim: rgba(37, 99, 235, 0.16);
+  --coral: #38BDF8;
+  --coral-dim: rgba(56, 189, 248, 0.18);
+  --forest-dark: #1D4ED8;
+  --forest: #2563EB;
+  --forest-hover: #3B82F6;
+  --mint: #38BDF8;
+  --mint-light: rgba(37, 99, 235, 0.18);
+  --bg-card-olive: linear-gradient(145deg, #0F2749 0%, #0E1729 100%);
+  --bg-accent-light: rgba(37, 99, 235, 0.15);
+  --ambient-glow-1: rgba(37, 99, 235, 0.18);
+  --ambient-glow-2: rgba(56, 189, 248, 0.11);
+}
+:root:not([data-theme="dark"])[data-color-theme="ocean"],
+:root:not([data-theme="dark"])[data-color-theme="ocean"] body {
+  --lime: #1D4ED8;
+  --lime-strong: #2563EB;
+  --lime-dim: rgba(29, 78, 216, 0.12);
+  --bg-card-olive: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%);
+  --mint-light: #DBEAFE;
+  --ambient-glow-1: rgba(37, 99, 235, 0.12);
+  --ambient-glow-2: rgba(56, 189, 248, 0.08);
+}
+
+:root[data-color-theme="emerald"][data-theme="dark"],
+:root[data-color-theme="emerald"] body.dark-theme,
+body.dark-theme[data-color-theme="emerald"] {
+  --lime: #10B981;
+  --lime-strong: #34D399;
+  --lime-dim: rgba(16, 185, 129, 0.16);
+  --coral: #2DD4BF;
+  --coral-dim: rgba(45, 212, 191, 0.18);
+  --forest-dark: #047857;
+  --forest: #059669;
+  --forest-hover: #10B981;
+  --mint: #34D399;
+  --mint-light: rgba(16, 185, 129, 0.18);
+  --bg-card-olive: linear-gradient(145deg, #0D3329 0%, #0D1B17 100%);
+  --bg-accent-light: rgba(16, 185, 129, 0.15);
+  --ambient-glow-1: rgba(16, 185, 129, 0.17);
+  --ambient-glow-2: rgba(20, 184, 166, 0.10);
+}
+:root:not([data-theme="dark"])[data-color-theme="emerald"],
+:root:not([data-theme="dark"])[data-color-theme="emerald"] body {
+  --lime: #059669;
+  --lime-strong: #10B981;
+  --lime-dim: rgba(5, 150, 105, 0.12);
+  --bg-card-olive: linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 100%);
+  --mint-light: #D1FAE5;
+  --ambient-glow-1: rgba(16, 185, 129, 0.12);
+  --ambient-glow-2: rgba(20, 184, 166, 0.08);
+}
+
+:root[data-color-theme="violet"][data-theme="dark"],
+:root[data-color-theme="violet"] body.dark-theme,
+body.dark-theme[data-color-theme="violet"] {
+  --lime: #8B5CF6;
+  --lime-strong: #A78BFA;
+  --lime-dim: rgba(139, 92, 246, 0.16);
+  --coral: #C084FC;
+  --coral-dim: rgba(192, 132, 252, 0.18);
+  --forest-dark: #6D28D9;
+  --forest: #7C3AED;
+  --forest-hover: #8B5CF6;
+  --mint: #A78BFA;
+  --mint-light: rgba(139, 92, 246, 0.18);
+  --bg-card-olive: linear-gradient(145deg, #271547 0%, #151024 100%);
+  --bg-accent-light: rgba(139, 92, 246, 0.15);
+  --ambient-glow-1: rgba(139, 92, 246, 0.18);
+  --ambient-glow-2: rgba(109, 40, 217, 0.12);
+}
+:root:not([data-theme="dark"])[data-color-theme="violet"],
+:root:not([data-theme="dark"])[data-color-theme="violet"] body {
+  --lime: #7C3AED;
+  --lime-strong: #8B5CF6;
+  --lime-dim: rgba(124, 58, 237, 0.12);
+  --bg-card-olive: linear-gradient(145deg, #F5F3FF 0%, #EDE9FE 100%);
+  --mint-light: #EDE9FE;
+  --ambient-glow-1: rgba(139, 92, 246, 0.12);
+  --ambient-glow-2: rgba(192, 132, 252, 0.08);
+}
+
+:root[data-color-theme="amber"][data-theme="dark"],
+:root[data-color-theme="amber"] body.dark-theme,
+body.dark-theme[data-color-theme="amber"] {
+  --lime: #D97706;
+  --lime-strong: #F59E0B;
+  --lime-dim: rgba(245, 158, 11, 0.16);
+  --coral: #FBBF24;
+  --coral-dim: rgba(251, 191, 36, 0.18);
+  --forest-dark: #B45309;
+  --forest: #D97706;
+  --forest-hover: #F59E0B;
+  --mint: #FBBF24;
+  --mint-light: rgba(245, 158, 11, 0.18);
+  --bg-card-olive: linear-gradient(145deg, #3A250B 0%, #1C140A 100%);
+  --bg-accent-light: rgba(245, 158, 11, 0.15);
+  --ambient-glow-1: rgba(245, 158, 11, 0.17);
+  --ambient-glow-2: rgba(217, 119, 6, 0.11);
+}
+:root:not([data-theme="dark"])[data-color-theme="amber"],
+:root:not([data-theme="dark"])[data-color-theme="amber"] body {
+  --lime: #B45309;
+  --lime-strong: #D97706;
+  --lime-dim: rgba(180, 83, 9, 0.12);
+  --bg-card-olive: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 100%);
+  --mint-light: #FEF3C7;
+  --ambient-glow-1: rgba(245, 158, 11, 0.12);
+  --ambient-glow-2: rgba(251, 191, 36, 0.08);
+}
+
+:root[data-color-theme="lime"][data-theme="dark"],
+:root[data-color-theme="lime"] body.dark-theme,
+body.dark-theme[data-color-theme="lime"] {
+  --lime: #84CC16;
+  --lime-strong: #A3E635;
+  --lime-dim: rgba(163, 230, 53, 0.16);
+  --coral: #FB7185;
+  --coral-dim: rgba(251, 113, 133, 0.18);
+  --forest-dark: #4D7C0F;
+  --forest: #65A30D;
+  --forest-hover: #84CC16;
+  --mint: #A3E635;
+  --mint-light: rgba(163, 230, 53, 0.16);
+  --bg-card-olive: linear-gradient(145deg, #253411 0%, #14190C 100%);
+  --bg-accent-light: rgba(163, 230, 53, 0.15);
+  --ambient-glow-1: rgba(163, 230, 53, 0.16);
+  --ambient-glow-2: rgba(132, 204, 22, 0.10);
+}
+:root:not([data-theme="dark"])[data-color-theme="lime"],
+:root:not([data-theme="dark"])[data-color-theme="lime"] body {
+  --lime: #65A30D;
+  --lime-strong: #84CC16;
+  --lime-dim: rgba(101, 163, 13, 0.14);
+  --bg-card-olive: linear-gradient(145deg, #F7FEE7 0%, #ECFCCB 100%);
+  --mint-light: #ECFCCB;
+  --ambient-glow-1: rgba(132, 204, 22, 0.14);
+  --ambient-glow-2: rgba(163, 230, 53, 0.09);
+}
+:root[data-color-theme="lime"] .btn-pill-primary,
+:root[data-color-theme="lime"] .cm-mode-pill.active,
+:root[data-color-theme="lime"] .solvik-avatar-circle {
+  color: #0F172A !important;
+}
+:root[data-color-theme]:not([data-color-theme="crimson"]) .panamex-emblem-crimson { fill: var(--lime-strong); }
+:root[data-color-theme]:not([data-color-theme="crimson"]) .solvik-avatar-circle {
+  background: linear-gradient(135deg, var(--lime-strong) 0%, var(--forest-dark) 100%);
+}
+:root[data-color-theme]:not([data-color-theme="crimson"]) .cm-mode-pill.active {
+  background: linear-gradient(135deg, var(--forest-dark) 0%, var(--lime-strong) 100%);
+  box-shadow: 0 3px 10px var(--lime-dim);
+}
+:root[data-color-theme]:not([data-color-theme="crimson"]) .solvik-profile-role-badge {
+  background: var(--lime-dim);
+  color: var(--lime-strong);
+  border-color: var(--lime);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -621,6 +787,213 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.solvik-profile-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 400;
+}
+.solvik-profile-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 280px;
+  background: rgba(18, 21, 28, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(200, 37, 87, 0.15);
+  z-index: 1200;
+  animation: fadeSlideDown 0.15s ease-out;
+}
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+:root:not([data-theme="dark"]) .solvik-profile-menu {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+}
+.solvik-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 10px;
+}
+:root:not([data-theme="dark"]) .solvik-profile-head {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+.solvik-profile-head-meta {
+  min-width: 0;
+  flex: 1;
+}
+.solvik-profile-fullname {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.solvik-profile-email {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.solvik-profile-role-badge {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(200, 37, 87, 0.16);
+  color: #FDA4AF;
+  border: 1px solid rgba(200, 37, 87, 0.35);
+}
+:root:not([data-theme="dark"]) .solvik-profile-role-badge {
+  background: rgba(122, 13, 50, 0.09);
+  color: #7A0D32;
+  border-color: rgba(122, 13, 50, 0.25);
+}
+.solvik-profile-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 8px 0;
+}
+:root:not([data-theme="dark"]) .solvik-profile-divider {
+  background: #E2E8F0;
+}
+.solvik-profile-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  text-align: left;
+}
+.solvik-profile-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+:root:not([data-theme="dark"]) .solvik-profile-item:hover {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+}
+.solvik-profile-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.solvik-profile-theme-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+:root:not([data-theme="dark"]) .solvik-profile-theme-pill {
+  background: #E2E8F0;
+  color: #334155;
+}
+.solvik-profile-logout {
+  color: #FB7185;
+}
+.solvik-profile-logout:hover {
+  background: rgba(225, 29, 72, 0.14);
+  border-color: rgba(225, 29, 72, 0.3);
+  color: #FFE4E6;
+}
+:root:not([data-theme="dark"]) .solvik-profile-logout {
+  color: #BE123C;
+}
+:root:not([data-theme="dark"]) .solvik-profile-logout:hover {
+  background: #FFF1F2;
+  border-color: #FECDD3;
+  color: #9F1239;
+}
+.solvik-color-section {
+  padding: 6px 4px 2px;
+}
+.solvik-color-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.solvik-color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.solvik-color-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.solvik-color-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.solvik-color-chip.active {
+  background: var(--lime-dim);
+  border-color: var(--lime-strong);
+  color: var(--text-main);
+  box-shadow: 0 0 0 1px var(--lime-dim);
+}
+.solvik-color-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+:root:not([data-theme="dark"]) .solvik-color-chip {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+:root:not([data-theme="dark"]) .solvik-color-chip:hover {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
 }
 
 /* Workspace Row: Left Floating Icon Rail + Main Content */
@@ -3194,6 +3567,8 @@ input:focus, select:focus, textarea:focus {
   .exec-kpi-grid { grid-template-columns: 1fr; }
 }
 .exec-kpi-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-card);
   backdrop-filter: blur(var(--card-blur));
   -webkit-backdrop-filter: blur(var(--card-blur));
@@ -3205,16 +3580,44 @@ input:focus, select:focus, textarea:focus {
   justify-content: space-between;
   gap: 10px;
   box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.exec-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-hover);
 }
 .exec-kpi-card.is-olive {
   background: var(--bg-card-olive);
-  border-color: rgba(200, 37, 87, 0.30);
+  border-color: var(--lime-dim);
 }
 .exec-kpi-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.exec-kpi-lbl-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.exec-kpi-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  flex-shrink: 0;
+}
+:root:not([data-theme="dark"]) .exec-kpi-ico {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
 }
 .exec-kpi-lbl {
   font-size: 12px;
@@ -3224,22 +3627,35 @@ input:focus, select:focus, textarea:focus {
 .exec-kpi-pill {
   font-size: 10.5px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   color: var(--text-main);
   white-space: nowrap;
 }
 .exec-kpi-pill.is-lime { background: var(--lime); color: #FFFFFF; }
-.exec-kpi-pill.is-coral { background: var(--coral); color: #161114; }
+.exec-kpi-pill.is-emerald { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
+.exec-kpi-pill.is-coral { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.38); }
 .exec-kpi-pill.is-sky { background: var(--blue-bg); color: var(--blue-text); }
+:root:not([data-theme="dark"]) .exec-kpi-pill.is-emerald { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+:root:not([data-theme="dark"]) .exec-kpi-pill.is-coral { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
 .exec-kpi-val {
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--text-main);
-  line-height: 1.1;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
 }
+.exec-kpi-bar {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  display: flex;
+}
+:root:not([data-theme="dark"]) .exec-kpi-bar { background: rgba(15, 23, 42, 0.08); }
 .exec-kpi-foot {
   font-size: 11.5px;
   color: var(--text-muted);
@@ -3248,47 +3664,56 @@ input:focus, select:focus, textarea:focus {
 .exec-brief-list {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  margin-top: 6px;
+  gap: 10px;
+  margin-top: 8px;
 }
 .exec-brief-item {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 11px 13px;
+  gap: 12px;
+  padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.032);
   border: 1px solid var(--border-subtle);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.exec-brief-item:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 :root:not([data-theme="dark"]) .exec-brief-item {
   background: rgba(24, 26, 23, 0.025);
 }
-.exec-brief-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-top: 5px;
+.exec-brief-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
   flex-shrink: 0;
+  margin-top: 1px;
 }
 .exec-brief-title {
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-main);
 }
 .exec-brief-desc {
   font-size: 11.5px;
   color: var(--text-muted);
-  margin-top: 2px;
-  line-height: 1.45;
+  margin-top: 3px;
+  line-height: 1.48;
 }
 .exec-breakdown-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
 }
 .exec-breakdown-row {
   display: grid;
-  grid-template-columns: minmax(110px, 1.3fr) 1.4fr auto;
+  grid-template-columns: minmax(105px, 0.95fr) minmax(110px, 1.45fr) auto;
   align-items: center;
   gap: 12px;
   font-size: 12px;
@@ -3301,18 +3726,82 @@ input:focus, select:focus, textarea:focus {
   text-overflow: ellipsis;
 }
 .exec-breakdown-track {
-  height: 8px;
+  height: 9px;
   border-radius: 999px;
-  background: var(--bg-app);
+  background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
   display: flex;
 }
+:root:not([data-theme="dark"]) .exec-breakdown-track { background: rgba(15, 23, 42, 0.07); }
 .exec-breakdown-meta {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  min-width: 78px;
+  text-align: right;
 }
+.exec-stage-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 680px) {
+  .exec-stage-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.exec-stage-chip {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.exec-stage-chip-lbl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.exec-stage-chip-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+.report-preset-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.report-preset-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.report-preset-btn:hover {
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.report-preset-btn.active {
+  background: var(--lime-dim);
+  border-color: var(--lime-strong);
+  color: var(--text-main);
+}
+:root:not([data-theme="dark"]) .report-preset-btn { background: #F8FAFC; }
+:root:not([data-theme="dark"]) .exec-stage-chip { background: #F8FAFC; }
 
 /* ============================================================
    RESPONSIVE DESIGN SYSTEM (TABLETS, PHONES & MOBILE)
@@ -5352,7 +5841,276 @@ input:focus, select:focus, textarea:focus {
   color: #fff;
 }
 
-/* Container Modal Stage Header Boxes & Calc Boxes (Light + Dark Adaptive) */
+/* Container Modal Stage Header Boxes, Stepper Tabs & Attractive Field Cards (Light + Dark Adaptive) */
+.cm-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 14px;
+}
+.cm-mode-pill {
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+.cm-mode-pill:hover {
+  color: var(--text-main);
+}
+.cm-mode-pill.active {
+  background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(225, 29, 72, 0.35);
+}
+[data-theme="light"] .cm-mode-switch {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+}
+.cm-stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.cm-stage-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.028);
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+.cm-stage-tab:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+.cm-stage-tab-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.cm-stage-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.cm-stage-tab-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+}
+.cm-stage-tab-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cm-stage-role-dot {
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+.cm-stage-tab.is-stage-1.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.18) 0%, rgba(2, 132, 199, 0.08) 100%);
+  border-color: rgba(56, 189, 248, 0.75);
+  color: #E0F2FE;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.16);
+}
+.cm-stage-tab.is-stage-1.active .cm-stage-tab-kicker { color: #38BDF8; }
+.cm-stage-tab.is-stage-1.active .cm-stage-step-num { background: #0284C7; border-color: #38BDF8; color: #fff; }
+.cm-stage-tab.is-stage-2.active {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(234, 88, 12, 0.08) 100%);
+  border-color: rgba(251, 146, 60, 0.75);
+  color: #FFEDD5;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.16);
+}
+.cm-stage-tab.is-stage-2.active .cm-stage-tab-kicker { color: #FB923C; }
+.cm-stage-tab.is-stage-2.active .cm-stage-step-num { background: #EA580C; border-color: #FB923C; color: #fff; }
+.cm-stage-tab.is-stage-3.active {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.2) 0%, rgba(190, 18, 60, 0.08) 100%);
+  border-color: rgba(251, 113, 133, 0.8);
+  color: #FFE4E6;
+  box-shadow: 0 4px 16px rgba(225, 29, 72, 0.18);
+}
+.cm-stage-tab.is-stage-3.active .cm-stage-tab-kicker { color: #FB7185; }
+.cm-stage-tab.is-stage-3.active .cm-stage-step-num { background: #E11D48; border-color: #FB7185; color: #fff; }
+
+[data-theme="light"] .cm-stage-tab { background: #F8FAFC; border-color: #E2E8F0; }
+[data-theme="light"] .cm-stage-step-num { background: #E2E8F0; border-color: #CBD5E1; color: #475569; }
+[data-theme="light"] .cm-stage-tab.is-stage-1.active { background: #F0F9FF; color: #0369A1; border-color: #0284C7; }
+[data-theme="light"] .cm-stage-tab.is-stage-1.active .cm-stage-tab-kicker { color: #0284C7; }
+[data-theme="light"] .cm-stage-tab.is-stage-2.active { background: #FFF7ED; color: #C2410C; border-color: #EA580C; }
+[data-theme="light"] .cm-stage-tab.is-stage-2.active .cm-stage-tab-kicker { color: #EA580C; }
+[data-theme="light"] .cm-stage-tab.is-stage-3.active { background: #FFF1F2; color: #BE123C; border-color: #E11D48; }
+[data-theme="light"] .cm-stage-tab.is-stage-3.active .cm-stage-tab-kicker { color: #E11D48; }
+
+.cm-group-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 14px;
+  padding: 15px 17px 17px;
+  margin-bottom: 13px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+}
+.cm-group-card.is-accent-blue { border-top: 2px solid rgba(56, 189, 248, 0.55); }
+.cm-group-card.is-accent-amber { border-top: 2px solid rgba(251, 146, 60, 0.6); background: linear-gradient(180deg, rgba(249, 115, 22, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%); }
+.cm-group-card.is-accent-rose { border-top: 2px solid rgba(251, 113, 133, 0.6); }
+.cm-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.cm-group-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.01em;
+}
+.cm-group-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cm-group-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--text-muted);
+}
+.cm-modal-enhanced .field label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: block;
+}
+.cm-modal-enhanced .field input[type="text"],
+.cm-modal-enhanced .field input[type="date"],
+.cm-modal-enhanced .field input[type="number"],
+.cm-modal-enhanced .field input[type="email"],
+.cm-modal-enhanced .field select,
+.cm-modal-enhanced .field textarea {
+  width: 100%;
+  background: rgba(8, 11, 16, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--text-main);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.cm-modal-enhanced .field input::placeholder,
+.cm-modal-enhanced .field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+.cm-modal-enhanced .field input:hover:not([readonly]):not([disabled]),
+.cm-modal-enhanced .field select:hover:not([disabled]),
+.cm-modal-enhanced .field textarea:hover:not([readonly]):not([disabled]) {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(12, 16, 23, 0.72);
+}
+.cm-modal-enhanced .field input:focus:not([readonly]),
+.cm-modal-enhanced .field select:focus,
+.cm-modal-enhanced .field textarea:focus:not([readonly]) {
+  outline: none;
+  border-color: rgba(225, 29, 72, 0.78);
+  background: rgba(14, 18, 26, 0.9);
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+}
+.cm-readonly-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+[data-theme="light"] .cm-group-card {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+[data-theme="light"] .cm-group-head { border-bottom-color: #F1F5F9; }
+[data-theme="light"] .cm-group-ico { background: #F1F5F9; border-color: #E2E8F0; }
+[data-theme="light"] .cm-group-tag { background: #F8FAFC; border-color: #E2E8F0; }
+[data-theme="light"] .cm-modal-enhanced .field input[type="text"],
+[data-theme="light"] .cm-modal-enhanced .field input[type="date"],
+[data-theme="light"] .cm-modal-enhanced .field input[type="number"],
+[data-theme="light"] .cm-modal-enhanced .field select,
+[data-theme="light"] .cm-modal-enhanced .field textarea {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+[data-theme="light"] .cm-modal-enhanced .field input::placeholder,
+[data-theme="light"] .cm-modal-enhanced .field textarea::placeholder {
+  color: #94A3B8;
+}
+.cm-modal-enhanced .grid2,
+.cm-modal-enhanced .grid3 {
+  align-items: end;
+}
+.cm-stage-pane .modal-stage-box { margin-top: 0 !important; }
+@media (max-width: 560px) {
+  .cm-stage-tabs { grid-template-columns: 1fr; }
+}
 .modal-stage-box {
   padding: 10px 14px;
   border-radius: 10px;
@@ -5591,7 +6349,31 @@ var EMAILLOG_KEY = 'email-log-v1';
 var CURRENTUSER_KEY = 'current-user-v1';
 var THEME_KEY = 'panamex-theme-v3';
 var BG_STYLE_KEY = 'panamex-bg-style-v1';
+var COLOR_THEME_KEY = 'panamex-color-theme-v1';
+var COLOR_THEMES = [
+  { id:'crimson', label:'Crimson', swatch:'#C82557' },
+  { id:'ocean',   label:'Ocean',   swatch:'#2563EB' },
+  { id:'emerald', label:'Emerald', swatch:'#10B981' },
+  { id:'violet',  label:'Violet',  swatch:'#8B5CF6' },
+  { id:'amber',   label:'Amber',   swatch:'#F59E0B' },
+  { id:'lime',    label:'Lime',    swatch:'#84CC16' }
+];
 var CLEARANCE_KEY = 'clearance-shipments-v2';
+
+function getInitialColorTheme(){
+  try {
+    var saved = localStorage.getItem(COLOR_THEME_KEY);
+    if(saved && COLOR_THEMES.some(function(c){ return c.id === saved; })) return saved;
+  } catch(e){}
+  return 'crimson';
+}
+
+function applyColorTheme(ct){
+  document.documentElement.setAttribute('data-color-theme', ct || 'crimson');
+  if(document.body) document.body.setAttribute('data-color-theme', ct || 'crimson');
+}
+
+applyColorTheme(getInitialColorTheme());
 
 function getInitialBgStyle(){
   try {
@@ -5630,6 +6412,7 @@ applyTheme(getInitialTheme());
 
 var state = {
   theme: getInitialTheme(),
+  colorTheme: getInitialColorTheme(),
   bgStyle: getInitialBgStyle(),
   sidebarExpanded: (function(){ try { return localStorage.getItem('panamex_sidebar_expanded') === 'true'; }catch(e){ return false; } })(),
   loaded: false,
@@ -5667,7 +6450,7 @@ var state = {
   loginError: null,
   loginTab: 'signin',
   auditFilters: { q:'', user:'' },
-  reportState: { periodType:'monthly', year:new Date().getFullYear(), month:new Date().getMonth()+1, quarter:Math.floor(new Date().getMonth()/3)+1, basis:'eta', result:null }
+  reportState: { periodType:'monthly', year:new Date().getFullYear(), month:new Date().getMonth()+1, quarter:Math.floor(new Date().getMonth()/3)+1, dateFrom:new Date().toISOString().slice(0,10), dateTo:new Date().toISOString().slice(0,10), basis:'eta', result:null }
 };
 
 /* ============================================================
@@ -5694,6 +6477,17 @@ function setTheme(t){
   } catch(e){}
   applyTheme(t);
   showToast('Switched to ' + (t === 'dark' ? 'Dark' : 'Light') + ' Mode');
+  render();
+}
+
+function setColorTheme(ct){
+  state.colorTheme = ct;
+  try {
+    localStorage.setItem(COLOR_THEME_KEY, ct);
+  } catch(e){}
+  applyColorTheme(ct);
+  var found = COLOR_THEMES.filter(function(x){ return x.id === ct; })[0];
+  showToast('Color theme: ' + (found ? found.label : ct));
   render();
 }
 
@@ -5770,9 +6564,7 @@ function getInitialSeedData(){
   }
 
   var users = [
-    { id:'usr_admin', username:'admin', name:'Captain David Vagi', email:'d.vagi@panamex.com.pg', password:'admin123', role:ROLES.ADMIN, active:true, memoji:'🧔🏻‍♂️' },
-    { id:'usr_mgr', username:'manager', name:'Sarah Kila (Shipping Lead)', email:'s.kila@panamex.com.pg', password:'manager123', role:ROLES.MANAGER, active:true, memoji:'👩🏼‍💼' },
-    { id:'usr_staff', username:'staff', name:'Peter Kaupa (Yard Ops)', email:'p.kaupa@panamex.com.pg', password:'staff123', role:ROLES.STAFF, active:true, memoji:'👨🏾‍💻' }
+    { id:'usr_admin', username:'admin', name:'Captain David Vagi', email:'d.vagi@panamex.com.pg', password:'admin123', role:ROLES.ADMIN, active:true, memoji:'🧔🏻‍♂️' }
   ];
 
   var containers = [];
@@ -5939,16 +6731,16 @@ function loadAll(){
       return !(/^aud_1$/.test(a.id || ''));
     });
     storageSet(AUDIT_KEY, state.audit);
-    // Normalize usernames and passwords for seamless authentication
+    // Normalize usernames (and fallback demo passwords only when offline/local mode)
+    var useServerAuth = !!(window.PANAMEX_PHP_BACKEND && window.PANAMEX_DB_CONNECTED);
     if(state.users && state.users.length){
       state.users.forEach(function(u){
+        u.role = normalizeRoleName(u.role);
         if(!u.username){
           if(u.role === ROLES.ADMIN || u.id === 'usr_admin') u.username = 'admin';
-          else if(u.role === ROLES.MANAGER || u.id === 'usr_mgr') u.username = 'manager';
-          else if(u.role === ROLES.STAFF || u.id === 'usr_staff') u.username = 'staff';
           else if(u.email) u.username = u.email.split('@')[0].toLowerCase();
         }
-        if(!u.password){
+        if(!useServerAuth && !u.password){
           if(u.role === ROLES.ADMIN) u.password = 'admin123';
           else if(u.role === ROLES.MANAGER) u.password = 'manager123';
           else if(u.role === ROLES.STAFF) u.password = 'staff123';
@@ -5969,6 +6761,7 @@ function loadAll(){
     } else {
       state.currentUser = null;
     }
+    ensurePermittedView();
     state.loaded = true;
     render();
   });
@@ -6611,7 +7404,38 @@ function uniqueAssignedStaff(){
   return Object.keys(set).filter(Boolean).sort();
 }
 
-/* Role Capabilities */
+/* Role & Per-Feature Capabilities */
+var FEATURE_DEFS = [
+  { key:'dashboard', label:'Overview Dashboard', group:'Pages & Modules', desc:'Executive KPIs, fleet throughput & priority cards' },
+  { key:'containers', label:'Containers Ledger', group:'Pages & Modules', desc:'Stock in transit tracking, filters & inline updates' },
+  { key:'clearance', label:'Pending Clearance', group:'Pages & Modules', desc:'Customs formalities, NAQIA & clearance workflow' },
+  { key:'emails', label:'Automated Emails', group:'Pages & Modules', desc:'Demurrage alert logs & automated email center' },
+  { key:'alerts', label:'Demurrage Alerts', group:'Pages & Modules', desc:'Overdue & free-time expiry monitor' },
+  { key:'reports', label:'Reports & Summary', group:'Pages & Modules', desc:'Executive summary deck & periodic reports' },
+  { key:'audit', label:'Audit Trail', group:'Pages & Modules', desc:'Operator action history & compliance log' },
+  { key:'createEditShipments', label:'Add & Edit Shipments', group:'Operational Actions', desc:'Create shipments, edit rows & advance stages' },
+  { key:'importExcel', label:'Import Excel / CSV', group:'Operational Actions', desc:'Import Pronto manifests & clearance sheets' },
+  { key:'exportData', label:'Export Excel & PDF', group:'Operational Actions', desc:'Download spreadsheets & PDF reports' },
+  { key:'deleteShipments', label:'Delete Shipments', group:'Operational Actions', desc:'Remove container records from ledger' },
+  { key:'manageUsers', label:'Manage Users', group:'Operational Actions', desc:'Create, edit & delete operator accounts' },
+  { key:'settings', label:'System Settings', group:'Operational Actions', desc:'Configure rates, ports & terminal rules' }
+];
+
+var DEFAULT_ROLE_FEATURES = {
+  Admin: {
+    dashboard:true, containers:true, clearance:true, emails:true, alerts:true, reports:true, audit:true,
+    createEditShipments:true, importExcel:true, exportData:true, deleteShipments:true, manageUsers:true, settings:true
+  },
+  Manager: {
+    dashboard:true, containers:true, clearance:true, emails:true, alerts:true, reports:true, audit:true,
+    createEditShipments:true, importExcel:true, exportData:true, deleteShipments:true, manageUsers:false, settings:false
+  },
+  Staff: {
+    dashboard:true, containers:true, clearance:true, emails:true, alerts:true, reports:true, audit:false,
+    createEditShipments:true, importExcel:true, exportData:true, deleteShipments:false, manageUsers:false, settings:false
+  }
+};
+
 function normalizeRoleName(role){
   var r = String(role || '').trim().toLowerCase();
   if(r === 'admin' || r === 'administrator') return ROLES.ADMIN;
@@ -6619,26 +7443,86 @@ function normalizeRoleName(role){
   if(r === 'staff' || r === 'yard_staff' || r === 'yard') return ROLES.STAFF;
   return role || ROLES.STAFF;
 }
+function getDefaultFeaturesForRole(role){
+  var norm = normalizeRoleName(role);
+  var base = DEFAULT_ROLE_FEATURES[norm] || DEFAULT_ROLE_FEATURES.Staff;
+  return Object.assign({}, base);
+}
+function getUserFeatures(user){
+  if(!user || normalizeRoleName(user.role) === ROLES.ADMIN){
+    return Object.assign({}, DEFAULT_ROLE_FEATURES.Admin);
+  }
+  var defaults = getDefaultFeaturesForRole(user.role);
+  var custom = (user.features && typeof user.features === 'object') ? user.features : {};
+  var merged = {};
+  FEATURE_DEFS.forEach(function(f){
+    merged[f.key] = (typeof custom[f.key] === 'boolean') ? custom[f.key] : !!defaults[f.key];
+  });
+  return merged;
+}
+function hasFeature(key){
+  if(!state.currentUser) return true;
+  if(currentUserRole() === ROLES.ADMIN) return true;
+  var feats = getUserFeatures(state.currentUser);
+  return feats[key] === true;
+}
+function isNavItemPermitted(item){
+  if(!item) return false;
+  if(item.id === 'containers') return hasFeature('containers') || hasFeature('clearance');
+  return hasFeature(item.id);
+}
+function getFirstPermittedView(){
+  if(hasFeature('dashboard')) return 'dashboard';
+  if(hasFeature('containers')) return 'containers';
+  if(hasFeature('clearance')) return 'clearance';
+  if(hasFeature('emails')) return 'emails';
+  if(hasFeature('alerts')) return 'alerts';
+  if(hasFeature('reports')) return 'reports';
+  if(hasFeature('audit')) return 'audit';
+  if(hasFeature('manageUsers')) return 'users';
+  if(hasFeature('settings')) return 'settings';
+  return 'dashboard';
+}
+function ensurePermittedView(){
+  if(!state.currentUser) return;
+  var v = state.view || 'dashboard';
+  var ok = true;
+  if(v === 'containers') ok = hasFeature('containers') || hasFeature('clearance');
+  else if(v === 'clearance') ok = hasFeature('clearance');
+  else if(v === 'users') ok = can('manageUsers');
+  else if(v === 'audit') ok = can('auditView');
+  else if(v === 'settings') ok = can('settings');
+  else ok = hasFeature(v);
+  if(!ok){
+    var next = getFirstPermittedView();
+    state.view = (next === 'clearance') ? 'containers' : next;
+    if(next === 'clearance') state.containerSubView = 'clearance';
+  }
+  if(state.view === 'containers' && state.containerSubView === 'clearance' && !hasFeature('clearance') && hasFeature('containers')){
+    state.containerSubView = 'transit';
+  } else if(state.view === 'containers' && state.containerSubView !== 'clearance' && !hasFeature('containers') && hasFeature('clearance')){
+    state.containerSubView = 'clearance';
+  }
+}
 function currentUserRole(){ return state.currentUser ? normalizeRoleName(state.currentUser.role) : null; }
 function can(action){
   var role = currentUserRole();
-  if(!role) return true;
+  if(!role || role === ROLES.ADMIN) return true;
   switch(action){
-    case 'edit': return true;
-    case 'delete': return role===ROLES.ADMIN || role===ROLES.MANAGER;
-    case 'manageUsers': return role===ROLES.ADMIN;
-    case 'settings': return role===ROLES.ADMIN;
-    case 'auditView': return role===ROLES.ADMIN || role===ROLES.MANAGER;
+    case 'edit': return hasFeature('createEditShipments');
+    case 'import': return hasFeature('importExcel');
+    case 'export': return hasFeature('exportData');
+    case 'delete': return hasFeature('deleteShipments');
+    case 'manageUsers': return hasFeature('manageUsers');
+    case 'settings': return hasFeature('settings');
+    case 'auditView': return hasFeature('audit');
     default: return false;
   }
 }
 function canEditStage(stageNum){
   var role = currentUserRole();
   if(!role || role === ROLES.ADMIN) return true;
-  if(stageNum === 1) return role === ROLES.MANAGER || role === ROLES.ADMIN;
-  if(stageNum === 2) return role === ROLES.MANAGER || role === ROLES.ADMIN;
-  if(stageNum === 3) return role === ROLES.STAFF || role === ROLES.ADMIN;
-  return true;
+  return hasFeature('createEditShipments');
 }
 
 window.syncContainerNoToStage2 = function(val){
@@ -7416,21 +8300,70 @@ function deleteContainer(id){
 
 function saveUser(data, isNew){
   data.updatedAt = new Date().toISOString();
+  data.role = normalizeRoleName(data.role);
+  if(data.role === ROLES.ADMIN){
+    data.features = getDefaultFeaturesForRole(ROLES.ADMIN);
+  }
   if(isNew){
     data.id = uid('usr');
     data.createdAt = data.updatedAt;
     state.users.push(data);
     pushAudit({action:'user-add', containerId:'', containerNo:'', changes:[{field:'User', from:'—', to:data.name+' ('+data.role+')'}]});
-    showToast('User '+data.name+' added.');
+    showToast('Operator '+data.name+' added.');
   } else {
     var before = state.users.filter(function(u){return u.id===data.id;})[0];
+    if(before){
+      data.createdAt = before.createdAt || data.updatedAt;
+      if(!data.memoji) data.memoji = before.memoji || '👤';
+      if(!data.password && before.password && !(window.PANAMEX_PHP_BACKEND && window.PANAMEX_DB_CONNECTED)){
+        data.password = before.password;
+      }
+    }
     state.users = state.users.map(function(u){ return u.id===data.id ? data : u; });
+    if(state.currentUser && state.currentUser.id === data.id){
+      state.currentUser = data;
+      ensurePermittedView();
+    }
     var changes = [];
     if(before && before.role!==data.role) changes.push({field:'Role', from:before.role, to:data.role});
+    if(before && before.active!==data.active) changes.push({field:'Status', from:before.active?'Active':'Inactive', to:data.active?'Active':'Inactive'});
+    if(before && JSON.stringify(getUserFeatures(before)) !== JSON.stringify(getUserFeatures(data))){
+      changes.push({field:'Features', from:'Updated', to:Object.keys(getUserFeatures(data)).filter(function(k){return getUserFeatures(data)[k];}).length+' enabled'});
+    }
     pushAudit({action:'user-update', containerId:'', containerNo:'', changes:changes});
-    showToast('User '+data.name+' updated.');
+    showToast('Operator '+data.name+' updated.');
   }
   storageSet(USERS_KEY, state.users);
+  state.modal = null;
+  render();
+}
+function isPrimaryOrLastAdmin(u){
+  if(!u) return true;
+  if(u.id === 'usr_admin') return true;
+  if(normalizeRoleName(u.role) === ROLES.ADMIN){
+    var adminCount = state.users.filter(function(x){ return normalizeRoleName(x.role) === ROLES.ADMIN && x.active !== false; }).length;
+    if(adminCount <= 1) return true;
+  }
+  return false;
+}
+function deleteUser(id){
+  var target = state.users.filter(function(u){ return u.id === id; })[0];
+  if(!target){ showToast('Operator not found.'); return; }
+  if(state.currentUser && state.currentUser.id === id){
+    showToast('You cannot delete your own active session account.');
+    return;
+  }
+  if(isPrimaryOrLastAdmin(target)){
+    showToast('Cannot delete the primary Admin account.');
+    return;
+  }
+  if(!confirm('Delete operator "' + target.name + '" (@' + (target.username || '') + ')? This removes their login access immediately.')){
+    return;
+  }
+  state.users = state.users.filter(function(u){ return u.id !== id; });
+  storageSet(USERS_KEY, state.users);
+  pushAudit({action:'user-delete', containerId:'', containerNo:'', changes:[{field:'User', from:target.name+' ('+target.role+')', to:'Deleted'}]});
+  showToast('Operator '+target.name+' removed.');
   state.modal = null;
   render();
 }
@@ -8842,8 +9775,8 @@ function renderShell(){
   };
 
   var topNavHtml = '';
-  NAV.filter(function(n){ return n.roles.indexOf(currentUserRole())!==-1; }).forEach(function(item){
-    var isActive = (state.view === item.id);
+  NAV.filter(function(n){ return isNavItemPermitted(n); }).forEach(function(item){
+    var isActive = (state.view === item.id) || (item.id === 'containers' && state.view === 'clearance');
     var badgeCount = 0;
     if(item.countBadge) badgeCount = state.containers.length;
     if(item.id === 'alerts' && alertCount > 0) badgeCount = alertCount;
@@ -8865,38 +9798,38 @@ function renderShell(){
   var isDark = state.theme === 'dark';
 
   var railHtml = ''+
-    '<button type="button" class="solvik-rail-btn" data-act="focus-search" title="Search">'+
+    ((hasFeature('containers') || hasFeature('clearance')) ? '<button type="button" class="solvik-rail-btn" data-act="focus-search" title="Search">'+
       '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'+
       '<span class="nav-tooltip">Quick Search (⌘F)</span>'+
-    '</button>'+
+    '</button>' : '')+
     (can('edit') ? '<button type="button" class="solvik-rail-btn" data-act="open-add-container" title="New Shipment">'+
       '<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>'+
       '<span class="nav-tooltip">New Shipment</span>'+
     '</button>' : '')+
-    '<button type="button" class="solvik-rail-btn'+(state.view==='dashboard'?' active':'')+'" data-act="nav" data-id="dashboard">'+
+    (hasFeature('dashboard') ? '<button type="button" class="solvik-rail-btn'+(state.view==='dashboard'?' active':'')+'" data-act="nav" data-id="dashboard">'+
       '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'+
       '<span class="nav-tooltip">Executive Overview</span>'+
-    '</button>'+
-    '<button type="button" class="solvik-rail-btn'+(state.view==='containers'&&state.containerSubView==='clearance'?' active':'')+'" data-act="switch-container-subview" data-subview="clearance">'+
+    '</button>' : '')+
+    (hasFeature('clearance') ? '<button type="button" class="solvik-rail-btn'+(state.view==='containers'&&state.containerSubView==='clearance'?' active':'')+'" data-act="switch-container-subview" data-subview="clearance">'+
       '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'+
       '<span class="nav-tooltip">Pending Clearance</span>'+
-    '</button>'+
-    '<button type="button" class="solvik-rail-btn'+(state.view==='containers'&&state.containerSubView!=='clearance'?' active':'')+'" data-act="nav" data-id="containers">'+
+    '</button>' : '')+
+    (hasFeature('containers') ? '<button type="button" class="solvik-rail-btn'+(state.view==='containers'&&state.containerSubView!=='clearance'?' active':'')+'" data-act="nav" data-id="containers">'+
       '<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>'+
       '<span class="nav-tooltip">Containers Ledger</span>'+
-    '</button>'+
-    '<button type="button" class="solvik-rail-btn'+(state.view==='emails'?' active':'')+'" data-act="open-email-center">'+
+    '</button>' : '')+
+    (hasFeature('emails') ? '<button type="button" class="solvik-rail-btn'+(state.view==='emails'?' active':'')+'" data-act="open-email-center">'+
       '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>'+
       '<span class="nav-tooltip">Email Center</span>'+
-    '</button>'+
-    '<button type="button" class="solvik-rail-btn" data-act="open-import-excel">'+
+    '</button>' : '')+
+    (can('import') ? '<button type="button" class="solvik-rail-btn" data-act="open-import-excel">'+
       '<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>'+
       '<span class="nav-tooltip">Import Excel</span>'+
-    '</button>'+
-    '<button type="button" class="solvik-rail-btn" data-act="export-containers-xlsx">'+
+    '</button>' : '')+
+    (can('export') ? '<button type="button" class="solvik-rail-btn" data-act="export-containers-xlsx">'+
       '<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>'+
       '<span class="nav-tooltip">Export Excel</span>'+
-    '</button>'+
+    '</button>' : '')+
     '<div class="solvik-rail-divider"></div>'+
     (can('settings') ? '<button type="button" class="solvik-rail-btn'+(state.view==='settings'?' active':'')+'" data-act="nav" data-id="settings">'+
       '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>'+
@@ -8911,7 +9844,7 @@ function renderShell(){
 
   return '<div class="shell">'+
     '<header class="solvik-topbar">'+
-      '<div class="solvik-brand" data-act="nav" data-id="dashboard" title="Panamex Pacific (PNG) Ltd">'+
+      '<div class="solvik-brand" data-act="nav" data-id="'+getFirstPermittedView()+'" title="Panamex Pacific (PNG) Ltd">'+
         '<div class="panamex-emblem-box">'+renderPanamexEmblemSvg(26)+'</div>'+
         '<div class="panamex-wordmark">'+
           '<span class="panamex-wordmark-title">PANAMEX</span>'+
@@ -8922,11 +9855,11 @@ function renderShell(){
       '<nav class="solvik-top-nav">'+topNavHtml+'</nav>'+
 
       '<div class="solvik-top-actions">'+
-        '<div class="solvik-search-inline">'+
+        ((hasFeature('containers') || hasFeature('clearance')) ? '<div class="solvik-search-inline">'+
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'+
           '<input type="text" id="topSearchInput" placeholder="Search containers..." value="'+escapeHtml((state.view==='containers'&&state.containerSubView==='clearance')||state.view==='clearance'?state.clearanceFilters.q:state.filters.q)+'" oninput="if((state.view===\'containers\'&&state.containerSubView===\'clearance\')||state.view===\'clearance\'){state.clearanceFilters.q=this.value; renderContentOnly();} else {state.filters.q=this.value; if(state.view!==\'containers\'){state.view=\'containers\'; state.containerSubView=\'transit\'; render();} else {renderContentOnly();}}}">'+
           '<span class="kbd-tag">⌘F</span>'+
-        '</div>'+
+        '</div>' : '')+
         '<button type="button" class="solvik-icon-circle solvik-mobile-theme-btn" data-act="toggle-theme" title="'+(isDark?'Switch to Light Mode':'Switch to Dark Mode')+'">'+
           (isDark
             ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
@@ -8936,17 +9869,57 @@ function renderShell(){
           '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'+
           '<span class="solvik-icon-dot is-lime"></span>'+
         '</button>'+
-        '<button type="button" class="solvik-icon-circle" data-act="open-email-center" title="Automated Email Center ('+(state.sentEmails?state.sentEmails.length:0)+')">'+
+        (hasFeature('emails') ? '<button type="button" class="solvik-icon-circle" data-act="open-email-center" title="Automated Email Center ('+(state.sentEmails?state.sentEmails.length:0)+')">'+
           '<svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>'+
-        '</button>'+
-        '<button type="button" class="solvik-icon-circle" data-act="nav" data-id="alerts" title="Demurrage Alerts ('+alertCount+')">'+
+        '</button>' : '')+
+        (hasFeature('alerts') ? '<button type="button" class="solvik-icon-circle" data-act="nav" data-id="alerts" title="Demurrage Alerts ('+alertCount+')">'+
           '<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>'+
           (alertCount>0 ? '<span class="solvik-icon-dot"></span>' : '')+
-        '</button>'+
-        '<button type="button" class="solvik-avatar-btn" data-act="logout" title="'+escapeHtml(userName)+' ('+escapeHtml(userRole)+') • Click to switch operator">'+
-          '<span class="solvik-avatar-circle">'+escapeHtml(userInits)+'</span>'+
-          '<span class="solvik-avatar-name">'+escapeHtml(userName.split(' ')[0])+'</span>'+
-        '</button>'+
+        '</button>' : '')+
+        '<div class="solvik-profile-wrap" id="profileMenuWrap">'+
+          '<button type="button" class="solvik-avatar-btn" data-act="toggle-profile-menu" title="'+escapeHtml(userName)+' ('+escapeHtml(userRole)+') • Profile, Theme &amp; Sign Out">'+
+            '<span class="solvik-avatar-circle">'+escapeHtml(userInits)+'</span>'+
+            '<span class="solvik-avatar-name">'+escapeHtml(userName.split(' ')[0])+'</span>'+
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:1px;"><polyline points="6 9 12 15 18 9"></polyline></svg>'+
+          '</button>'+
+          '<div class="solvik-profile-menu" id="profileMenuPopover" style="display:'+(state.profileMenuOpen?'block':'none')+';">'+
+            '<div class="solvik-profile-head">'+
+              '<span class="solvik-avatar-circle" style="width:40px;height:40px;font-size:14px;flex-shrink:0;">'+escapeHtml(userInits)+'</span>'+
+              '<div class="solvik-profile-head-meta">'+
+                '<div class="solvik-profile-fullname">'+escapeHtml(userName)+'</div>'+
+                '<div class="solvik-profile-email">'+escapeHtml((state.currentUser && state.currentUser.email) ? state.currentUser.email : ((state.currentUser && state.currentUser.username) ? '@'+state.currentUser.username : 'No email set'))+'</div>'+
+                '<span class="solvik-profile-role-badge">'+escapeHtml(userRole)+((state.currentUser && state.currentUser.username) ? ' • @'+escapeHtml(state.currentUser.username) : '')+'</span>'+
+              '</div>'+
+            '</div>'+
+            '<button type="button" class="solvik-profile-item" data-act="toggle-theme">'+
+              '<span class="solvik-profile-item-left">'+
+                '<span>'+(isDark?'☀️':'🌙')+'</span>'+
+                '<span>'+(isDark?'Switch to Light Mode':'Switch to Dark Mode')+'</span>'+
+              '</span>'+
+              '<span class="solvik-profile-theme-pill">'+(isDark?'Dark':'Light')+'</span>'+
+            '</button>'+
+            '<div class="solvik-profile-divider"></div>'+
+            '<div class="solvik-color-section">'+
+              '<div class="solvik-color-label"><span>Color Theme</span><span style="color:var(--lime-strong);">'+escapeHtml((COLOR_THEMES.filter(function(c){return c.id===(state.colorTheme||'crimson');})[0]||{label:'Crimson'}).label)+'</span></div>'+
+              '<div class="solvik-color-grid">'+
+                COLOR_THEMES.map(function(ct){
+                  var isAct = (state.colorTheme || 'crimson') === ct.id;
+                  return '<button type="button" class="solvik-color-chip'+(isAct?' active':'')+'" data-act="set-color-theme" data-id="'+ct.id+'">'+
+                    '<span class="solvik-color-dot" style="background:'+ct.swatch+';"></span>'+
+                    '<span>'+ct.label+'</span>'+
+                  '</button>';
+                }).join('')+
+              '</div>'+
+            '</div>'+
+            '<div class="solvik-profile-divider"></div>'+
+            '<button type="button" class="solvik-profile-item solvik-profile-logout" data-act="logout">'+
+              '<span class="solvik-profile-item-left">'+
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>'+
+                '<span>Log Out</span>'+
+              '</span>'+
+            '</button>'+
+          '</div>'+
+        '</div>'+
       '</div>'+
     '</header>'+
 
@@ -9001,18 +9974,23 @@ function renderContentOnly(){
 
 function renderContent(){
   switch(state.view){
-    case 'dashboard': return renderDashboard();
-    case 'containers': return renderContainers();
+    case 'dashboard': return hasFeature('dashboard') ? renderDashboard() : renderNoAccess();
+    case 'containers':
+      if(!hasFeature('containers') && !hasFeature('clearance')) return renderNoAccess();
+      if(state.containerSubView === 'clearance' && !hasFeature('clearance')) state.containerSubView = 'transit';
+      if(state.containerSubView !== 'clearance' && !hasFeature('containers') && hasFeature('clearance')) state.containerSubView = 'clearance';
+      return renderContainers();
     case 'clearance':
+      if(!hasFeature('clearance')) return renderNoAccess();
       state.containerSubView = 'clearance';
       return renderContainers();
-    case 'emails': return renderEmailCenterView();
-    case 'alerts': return renderAlerts();
-    case 'reports': return renderReports();
+    case 'emails': return hasFeature('emails') ? renderEmailCenterView() : renderNoAccess();
+    case 'alerts': return hasFeature('alerts') ? renderAlerts() : renderNoAccess();
+    case 'reports': return hasFeature('reports') ? renderReports() : renderNoAccess();
     case 'audit': return can('auditView') ? renderAudit() : renderNoAccess();
     case 'users': return can('manageUsers') ? renderUsers() : renderNoAccess();
     case 'settings': return can('settings') ? renderSettings() : renderNoAccess();
-    default: return renderDashboard();
+    default: return hasFeature('dashboard') ? renderDashboard() : renderNoAccess();
   }
 }
 function renderNoAccess(){
@@ -9635,7 +10613,7 @@ function renderDashboard(){
       '<div style="font-size:12px;color:var(--text-muted);max-width:250px;margin-bottom:16px;">Add a shipment manually or import your Excel manifest to populate live demurrage tracking.</div>'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">'+
         (can('edit') ? '<button type="button" class="btn-pill btn-pill-primary btn-pill-sm" data-act="open-add-container">+ Add Shipment</button>' : '')+
-        (can('edit') ? '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="open-import-excel">Import Excel</button>' : '')+
+        (can('import') ? '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="open-import-excel">Import Excel</button>' : '')+
       '</div>'+
     '</div>';
   }
@@ -9676,8 +10654,8 @@ function renderDashboard(){
     '</div>'+
     '<div class="solvik-hero-actions">'+
       (can('edit') ? '<button type="button" class="btn-pill btn-pill-primary" data-act="open-add-container">+ New Shipment</button>' : '')+
-      (can('edit') ? '<button type="button" class="btn-pill btn-pill-secondary" data-act="open-import-excel">Import</button>' : '')+
-      '<button type="button" class="btn-pill btn-pill-secondary" data-act="export-containers-xlsx">Export</button>'+
+      (can('import') ? '<button type="button" class="btn-pill btn-pill-secondary" data-act="open-import-excel">Import</button>' : '')+
+      (can('export') ? '<button type="button" class="btn-pill btn-pill-secondary" data-act="export-containers-xlsx">Export</button>' : '')+
     '</div>'+
   '</div>';
 
@@ -10346,7 +11324,7 @@ function renderContainers(){
         '<div style="font-size:36px;margin-bottom:12px;">🚢</div>' +
         '<div style="font-size:16px;font-weight:700;color:var(--text-main);margin-bottom:6px;">All Containers Ledger is Empty</div>' +
         '<div style="font-size:13px;margin-bottom:18px;">Click <strong>Import Excel</strong> to import your Pronto BI spreadsheet directly, or click <strong>+ New Shipment</strong>.</div>' +
-        '<button class="btn-pill btn-pill-primary" data-act="open-import-excel" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Import Excel File</button>' +
+        (can('import') ? '<button class="btn-pill btn-pill-primary" data-act="open-import-excel" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Import Excel File</button>' : '') +
         '</td></tr>';
     } else {
       rows = '<tr><td colspan="' + totalCols + '" style="text-align:center;padding:36px;color:var(--text-muted);">No containers match the current filters. <button class="btn-switch-user" data-act="clear-filters">Reset filters</button></td></tr>';
@@ -10361,16 +11339,16 @@ function renderContainers(){
   var stageOpts = [STAGE.STAGE1, STAGE.STAGE2, STAGE.STAGE3, STAGE.STAGE4].map(function(s){ return '<option value="'+s+'"'+(f.stage===s?' selected':'')+'>'+s+'</option>'; }).join('');
 
   var subviewSwitcher = '<div class="container-subview-switch">' +
-    '<button type="button" class="btn-subview-tab active" data-act="switch-container-subview" data-subview="transit">' +
+    (hasFeature('containers') ? '<button type="button" class="btn-subview-tab active" data-act="switch-container-subview" data-subview="transit">' +
       '<span style="font-size:15px;">🚢</span>' +
       '<span>Stock In Transit Ledger</span>' +
       '<span class="tab-badge">' + list.length + '</span>' +
-    '</button>' +
-    '<button type="button" class="btn-subview-tab tab-clearance" data-act="switch-container-subview" data-subview="clearance" title="Open Pending Clearance workflow, formalities & checklist">' +
+    '</button>' : '') +
+    (hasFeature('clearance') ? '<button type="button" class="btn-subview-tab tab-clearance" data-act="switch-container-subview" data-subview="clearance" title="Open Pending Clearance workflow, formalities & checklist">' +
       '<span style="font-size:15px;">📑</span>' +
       '<span>Pending Clearance View</span>' +
       '<span class="tab-badge" style="background:#2563EB;color:#fff;">' + clearanceCount + '</span>' +
-    '</button>' +
+    '</button>' : '') +
   '</div>';
 
   var html = subviewSwitcher + '<div class="panel">'+
@@ -10378,8 +11356,8 @@ function renderContainers(){
       '<div class="panel-title">Container Management — Stock In Transit <span class="badge-counter">'+list.length+'</span></div>'+
       '<div class="page-actions-group">'+
         (can('edit') && (currentStage === '' || currentStage === STAGE.STAGE1) ? '<button class="btn-pill btn-pill-primary btn-pill-sm" data-act="open-add-container">+ New Shipment</button>' : '')+
-        (can('edit') && (currentStage === '' || currentStage === STAGE.STAGE1) ? '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="open-import-excel" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Import Excel</button>' : '')+
-        '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-containers-xlsx">Export Excel</button>'+
+        (can('import') && (currentStage === '' || currentStage === STAGE.STAGE1) ? '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="open-import-excel" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Import Excel</button>' : '')+
+        (can('export') ? '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-containers-xlsx">Export Excel</button>' : '')+
       '</div>'+
     '</div>'+
     stageTabsHtml+
@@ -10574,16 +11552,16 @@ function renderPendingClearance(){
 
   var transitCount = state.containers.length;
   var subviewSwitcher = '<div class="container-subview-switch">' +
-    '<button type="button" class="btn-subview-tab" data-act="switch-container-subview" data-subview="transit">' +
+    (hasFeature('containers') ? '<button type="button" class="btn-subview-tab" data-act="switch-container-subview" data-subview="transit">' +
       '<span style="font-size:15px;">🚢</span>' +
       '<span>Stock In Transit Ledger</span>' +
       '<span class="tab-badge">' + transitCount + '</span>' +
-    '</button>' +
-    '<button type="button" class="btn-subview-tab active tab-clearance" data-act="switch-container-subview" data-subview="clearance">' +
+    '</button>' : '') +
+    (hasFeature('clearance') ? '<button type="button" class="btn-subview-tab active tab-clearance" data-act="switch-container-subview" data-subview="clearance">' +
       '<span style="font-size:15px;">📑</span>' +
       '<span>Pending Clearance View</span>' +
       '<span class="tab-badge">' + totalCount + '</span>' +
-    '</button>' +
+    '</button>' : '') +
   '</div>';
 
   var html = subviewSwitcher + '<div class="clearance-header-banner">'+
@@ -10592,10 +11570,10 @@ function renderPendingClearance(){
       '<div class="clearance-header-sub">Operational Customs Formalities, Quarantine/NAQIA Clearance, Wharfage &amp; Gate-Out Tracking</div>'+
     '</div>'+
     '<div class="page-actions-group">'+
-      '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="switch-container-subview" data-subview="transit" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;"><span style="font-size:13px;">🚢</span> Back to Stock In Transit</button>'+
-      '<button class="btn-pill btn-pill-primary btn-pill-sm" data-act="open-add-clearance-shipment" style="display:inline-flex;align-items:center;gap:6px;">📥 Pull from Stock In Transit</button>'+
-      (can('edit') ? '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="open-import-excel" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Import Excel / CSV</button>' : '')+
-      '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-clearance-xlsx">Export Excel</button>'+
+      (hasFeature('containers') ? '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="switch-container-subview" data-subview="transit" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;"><span style="font-size:13px;">🚢</span> Back to Stock In Transit</button>' : '')+
+      (can('edit') ? '<button class="btn-pill btn-pill-primary btn-pill-sm" data-act="open-add-clearance-shipment" style="display:inline-flex;align-items:center;gap:6px;">📥 Pull from Stock In Transit</button>' : '')+
+      (can('import') ? '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="open-import-excel" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Import Excel / CSV</button>' : '')+
+      (can('export') ? '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-clearance-xlsx">Export Excel</button>' : '')+
     '</div>'+
   '</div>';
 
@@ -11057,32 +12035,42 @@ function renderExecutiveSummaryDeck(rows, scopeLabel){
   var bullets = [];
   if(m.total === 0){
     bullets.push({
+      icon: '📥',
       color: 'var(--sky)',
+      bg: 'rgba(147, 197, 253, 0.14)',
       title: 'Awaiting Manifest Volume',
       desc: 'Import your Pronto BI / Excel manifest or add a shipment to generate live executive KPIs and exposure analysis.'
     });
   } else {
     bullets.push({
-      color: 'var(--lime)',
+      icon: '🛡️',
+      color: '#10B981',
+      bg: 'rgba(16, 185, 129, 0.14)',
       title: 'Fleet Compliance & Closure (' + m.compliancePct + '% Compliant)',
       desc: m.returned + ' of ' + m.total + ' container(s) (' + m.completionPct + '%) have completed empty return with zero demurrage; ' + (m.stageCounts.s2 + m.stageCounts.s3) + ' units are currently in clearance or yard destuffing.'
     });
     if(m.overdue > 0){
       bullets.push({
-        color: 'var(--coral)',
+        icon: '⚠️',
+        color: '#FB7185',
+        bg: 'rgba(244, 63, 94, 0.16)',
         title: 'Demurrage Exposure Alert ($' + m.exposureUsd.toLocaleString() + ' Est.)',
         desc: m.overdue + ' container(s) are past due totaling ' + m.totalOverdueDays + ' overdue day(s) (@ $' + m.rate + '/day). Highest risk: ' + (m.topRisk ? (escapeHtml(m.topRisk.containerNo) + ' (' + m.topRisk.days + 'd past due, ' + escapeHtml(m.topRisk.line) + ')') : 'See overdue queue') + '.'
       });
     } else {
       bullets.push({
-        color: 'var(--lime)',
+        icon: '✅',
+        color: '#10B981',
+        bg: 'rgba(16, 185, 129, 0.14)',
         title: 'Zero Demurrage Penalty Exposure',
         desc: 'All active containers in ' + escapeHtml(scopeLabel) + ' are within free-time limits.' + (m.soon > 0 ? (' Monitor ' + m.soon + ' unit(s) due within ' + state.settings.alertDays + ' days.') : '')
       });
     }
     if(m.portOverdue > 0 || m.portSoon > 0){
       bullets.push({
+        icon: '⚓',
         color: '#F59E0B',
+        bg: 'rgba(245, 158, 11, 0.16)',
         title: 'Wharf & Customs Bottleneck Watch',
         desc: m.portOverdue + ' container(s) exceeded port wharf free days and ' + m.portSoon + ' are approaching port deadline before gate-out.'
       });
@@ -11090,25 +12078,29 @@ function renderExecutiveSummaryDeck(rows, scopeLabel){
     if(leadLine){
       var lineShare = Math.round((leadLine.total / m.total) * 100);
       bullets.push({
+        icon: '🚢',
         color: 'var(--sky)',
+        bg: 'rgba(56, 189, 248, 0.14)',
         title: 'Carrier & Port Concentration',
         desc: escapeHtml(leadLine.name) + ' carries the largest share (' + leadLine.total + ' units, ' + lineShare + '%).' + (leadPort ? (' Primary discharge port: ' + escapeHtml(leadPort.name) + ' (' + leadPort.total + ' units).') : '')
       });
     }
   }
 
+  var maxCarrierTotal = Math.max(1, m.total);
   var carrierRowsHtml = m.linesArr.length ? m.linesArr.slice(0, 5).map(function(ln){
-    var retW = Math.round((ln.returned / Math.max(1, ln.total)) * 100);
-    var overW = Math.round((ln.overdue / Math.max(1, ln.total)) * 100);
-    var actW = Math.max(0, 100 - retW - overW);
+    var retW = Math.round((ln.returned / maxCarrierTotal) * 100);
+    var overW = Math.round((ln.overdue / maxCarrierTotal) * 100);
+    var actW = Math.round(((ln.total - ln.returned - ln.overdue) / maxCarrierTotal) * 100);
+    if(ln.total > 0 && (retW + actW + overW) < 8) actW = 8;
     return '<div class="exec-breakdown-row">'+
       '<span class="exec-breakdown-name" title="'+escapeHtml(ln.name)+'">'+escapeHtml(ln.name)+'</span>'+
       '<div class="exec-breakdown-track">'+
-        (retW ? '<div style="width:'+retW+'%;background:var(--lime);"></div>' : '')+
+        (retW ? '<div style="width:'+retW+'%;background:#10B981;"></div>' : '')+
         (actW ? '<div style="width:'+actW+'%;background:var(--sky);"></div>' : '')+
         (overW ? '<div style="width:'+overW+'%;background:var(--coral);"></div>' : '')+
       '</div>'+
-      '<span class="exec-breakdown-meta">'+ln.total+' units'+(ln.overdue?' &bull; <span style="color:var(--coral);">'+ln.overdue+' over</span>':'')+'</span>'+
+      '<span class="exec-breakdown-meta">'+ln.total+' unit'+(ln.total===1?'':'s')+(ln.overdue?' &bull; <span style="color:var(--coral);">'+ln.overdue+' over</span>':'')+'</span>'+
     '</div>';
   }).join('') : '<div style="color:var(--text-muted);font-size:12px;">No carrier records in this scope.</div>';
 
@@ -11116,31 +12108,56 @@ function renderExecutiveSummaryDeck(rows, scopeLabel){
     var pct = Math.round((pt.total / Math.max(1, m.total)) * 100);
     return '<div class="exec-breakdown-row">'+
       '<span class="exec-breakdown-name" title="'+escapeHtml(pt.name)+'">'+escapeHtml(pt.name)+'</span>'+
-      '<div class="exec-breakdown-track"><div style="width:'+Math.max(8, pct)+'%;background:var(--lime);"></div></div>'+
+      '<div class="exec-breakdown-track"><div style="width:'+Math.max(8, pct)+'%;background:linear-gradient(90deg, var(--lime) 0%, var(--lime-strong) 100%);"></div></div>'+
       '<span class="exec-breakdown-meta">'+pt.total+' ('+pct+'%)</span>'+
     '</div>';
   }).join('') : '<div style="color:var(--text-muted);font-size:12px;">No port data available.</div>';
 
+  var stTotal = Math.max(1, m.total);
+  var s1Pct = Math.round((m.stageCounts.s1 / stTotal) * 100);
+  var s2Pct = Math.round((m.stageCounts.s2 / stTotal) * 100);
+  var s3Pct = Math.round((m.stageCounts.s3 / stTotal) * 100);
+  var s4Pct = Math.max(0, 100 - s1Pct - s2Pct - s3Pct);
+  if(m.total === 0) s4Pct = 0;
+
+  var riskPct = m.total ? Math.min(100, Math.round((m.overdue / m.total) * 100)) : 0;
+
   return ''+
     '<div class="exec-kpi-grid">'+
       '<div class="exec-kpi-card is-olive">'+
-        '<div class="exec-kpi-top"><span class="exec-kpi-lbl">Fleet Volume &amp; Closure</span><span class="exec-kpi-pill is-lime">'+m.completionPct+'% Closed</span></div>'+
+        '<div class="exec-kpi-top">'+
+          '<div class="exec-kpi-lbl-wrap"><span class="exec-kpi-ico">🚢</span><span class="exec-kpi-lbl">Fleet Volume &amp; Closure</span></div>'+
+          '<span class="exec-kpi-pill is-lime">'+m.completionPct+'% Closed</span>'+
+        '</div>'+
         '<div class="exec-kpi-val">'+m.total+' <span style="font-size:13px;font-weight:500;color:var(--text-muted);">Units</span></div>'+
+        '<div class="exec-kpi-bar"><div style="width:'+m.completionPct+'%;background:var(--lime-strong);border-radius:999px;"></div></div>'+
         '<div class="exec-kpi-foot">'+m.returned+' returned &bull; '+m.active+' active &bull; '+m.pending+' transit</div>'+
       '</div>'+
       '<div class="exec-kpi-card">'+
-        '<div class="exec-kpi-top"><span class="exec-kpi-lbl">Free-Time Compliance</span><span class="exec-kpi-pill '+(m.overdue>0?'is-coral':'is-lime')+'">'+(m.overdue>0?(m.overdue+' Overdue'):'On Target')+'</span></div>'+
+        '<div class="exec-kpi-top">'+
+          '<div class="exec-kpi-lbl-wrap"><span class="exec-kpi-ico">🛡️</span><span class="exec-kpi-lbl">Free-Time Compliance</span></div>'+
+          '<span class="exec-kpi-pill '+(m.overdue>0?'is-coral':'is-emerald')+'">'+(m.overdue>0?(m.overdue+' Overdue'):'On Target')+'</span>'+
+        '</div>'+
         '<div class="exec-kpi-val">'+m.compliancePct+'%</div>'+
+        '<div class="exec-kpi-bar"><div style="width:'+m.compliancePct+'%;background:'+(m.overdue>0?'var(--coral)':'#10B981')+';border-radius:999px;"></div></div>'+
         '<div class="exec-kpi-foot">'+m.soon+' due within '+state.settings.alertDays+'d &bull; '+m.portOverdue+' port overdue</div>'+
       '</div>'+
       '<div class="exec-kpi-card">'+
-        '<div class="exec-kpi-top"><span class="exec-kpi-lbl">Est. Demurrage Exposure</span><span class="exec-kpi-pill '+(m.exposureUsd>0?'is-coral':'is-lime')+'">'+(m.exposureUsd>0?(m.totalOverdueDays+'d Total'):'Zero Risk')+'</span></div>'+
-        '<div class="exec-kpi-val" style="'+(m.exposureUsd>0?'color:var(--coral);':'')+'">$'+m.exposureUsd.toLocaleString()+'</div>'+
+        '<div class="exec-kpi-top">'+
+          '<div class="exec-kpi-lbl-wrap"><span class="exec-kpi-ico">💵</span><span class="exec-kpi-lbl">Est. Demurrage Exposure</span></div>'+
+          '<span class="exec-kpi-pill '+(m.exposureUsd>0?'is-coral':'is-emerald')+'">'+(m.exposureUsd>0?(m.totalOverdueDays+'d Total'):'Zero Risk')+'</span>'+
+        '</div>'+
+        '<div class="exec-kpi-val" style="'+(m.exposureUsd>0?'color:var(--coral);':'color:#34D399;')+'">$'+m.exposureUsd.toLocaleString()+'</div>'+
+        '<div class="exec-kpi-bar"><div style="width:'+(m.exposureUsd>0?Math.max(12, riskPct):100)+'%;background:'+(m.exposureUsd>0?'var(--coral)':'rgba(16,185,129,0.45)')+';border-radius:999px;"></div></div>'+
         '<div class="exec-kpi-foot">Calculated at $'+m.rate+'/day across overdue units</div>'+
       '</div>'+
       '<div class="exec-kpi-card">'+
-        '<div class="exec-kpi-top"><span class="exec-kpi-lbl">Avg. Turnaround Cycle</span><span class="exec-kpi-pill is-sky">Port + Yard</span></div>'+
-        '<div class="exec-kpi-val">'+(m.avgYard!=='—'?(m.avgYard+'d'):(m.avgClearance!=='—'?(m.avgClearance+'d'):'—'))+'</div>'+
+        '<div class="exec-kpi-top">'+
+          '<div class="exec-kpi-lbl-wrap"><span class="exec-kpi-ico">⏱️</span><span class="exec-kpi-lbl">Avg. Turnaround Cycle</span></div>'+
+          '<span class="exec-kpi-pill is-sky">Port + Yard</span>'+
+        '</div>'+
+        '<div class="exec-kpi-val">'+(m.avgYard!=='—'?(m.avgYard+'d'):(m.avgClearance!=='—'?(m.avgClearance+'d'):'0d'))+'</div>'+
+        '<div class="exec-kpi-bar"><div style="width:'+(m.avgYard!=='—'||m.avgClearance!=='—'?68:24)+'%;background:var(--sky);border-radius:999px;"></div></div>'+
         '<div class="exec-kpi-foot">Port dwell: '+m.avgClearance+(m.avgClearance!=='—'?'d':'')+' &bull; Yard cycle: '+m.avgYard+(m.avgYard!=='—'?'d':'')+'</div>'+
       '</div>'+
     '</div>'+
@@ -11153,8 +12170,8 @@ function renderExecutiveSummaryDeck(rows, scopeLabel){
         '</div>'+
         '<div class="exec-brief-list">'+
           bullets.map(function(b){
-            return '<div class="exec-brief-item">'+
-              '<span class="exec-brief-dot" style="background:'+b.color+';"></span>'+
+            return '<div class="exec-brief-item" style="border-left:3px solid '+b.color+';">'+
+              '<span class="exec-brief-ico" style="background:'+b.bg+';">'+b.icon+'</span>'+
               '<div>'+
                 '<div class="exec-brief-title">'+b.title+'</div>'+
                 '<div class="exec-brief-desc">'+b.desc+'</div>'+
@@ -11164,20 +12181,42 @@ function renderExecutiveSummaryDeck(rows, scopeLabel){
         '</div>'+
       '</div>'+
 
-      '<div class="solvik-card" style="justify-content:flex-start;gap:16px;">'+
+      '<div class="solvik-card" style="justify-content:space-between;gap:14px;">'+
         '<div>'+
           '<div class="solvik-card-head" style="margin-bottom:10px;">'+
             '<span class="solvik-card-title">Carrier Performance Share</span>'+
-            '<span style="font-size:11px;color:var(--text-muted);">Returned / Active / Overdue</span>'+
+            '<span style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:8px;">'+
+              '<span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10B981;margin-right:4px;"></i>Ret</span>'+
+              '<span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);margin-right:4px;"></i>Act</span>'+
+              '<span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin-right:4px;"></i>Over</span>'+
+            '</span>'+
           '</div>'+
           '<div class="exec-breakdown-list">'+carrierRowsHtml+'</div>'+
         '</div>'+
-        '<div style="border-top:1px solid var(--border-subtle);padding-top:14px;">'+
+        '<div style="border-top:1px solid var(--border-subtle);padding-top:12px;">'+
           '<div class="solvik-card-head" style="margin-bottom:10px;">'+
             '<span class="solvik-card-title">Discharge Port Distribution</span>'+
             '<span style="font-size:11px;color:var(--text-muted);">Share of volume</span>'+
           '</div>'+
           '<div class="exec-breakdown-list">'+portRowsHtml+'</div>'+
+        '</div>'+
+        '<div style="border-top:1px solid var(--border-subtle);padding-top:12px;">'+
+          '<div class="solvik-card-head" style="margin-bottom:8px;">'+
+            '<span class="solvik-card-title">Stage Pipeline Mix</span>'+
+            '<span style="font-size:11px;color:var(--text-muted);">'+m.total+' total units</span>'+
+          '</div>'+
+          '<div class="exec-breakdown-track" style="height:10px;">'+
+            (m.stageCounts.s1 ? '<div style="width:'+Math.max(4,s1Pct)+'%;background:#38BDF8;" title="Stage 1 Inbound: '+m.stageCounts.s1+'"></div>' : '')+
+            (m.stageCounts.s2 ? '<div style="width:'+Math.max(4,s2Pct)+'%;background:#F59E0B;" title="Stage 2 Clearance: '+m.stageCounts.s2+'"></div>' : '')+
+            (m.stageCounts.s3 ? '<div style="width:'+Math.max(4,s3Pct)+'%;background:var(--lime-strong);" title="Stage 3 Yard Control: '+m.stageCounts.s3+'"></div>' : '')+
+            (m.stageCounts.s4 ? '<div style="width:'+Math.max(4,s4Pct)+'%;background:#10B981;" title="Stage 4 Returned: '+m.stageCounts.s4+'"></div>' : '')+
+          '</div>'+
+          '<div class="exec-stage-chips">'+
+            '<div class="exec-stage-chip"><span class="exec-stage-chip-lbl"><span style="width:7px;height:7px;border-radius:50%;background:#38BDF8;"></span>Inbound</span><span class="exec-stage-chip-val">'+m.stageCounts.s1+'</span></div>'+
+            '<div class="exec-stage-chip"><span class="exec-stage-chip-lbl"><span style="width:7px;height:7px;border-radius:50%;background:#F59E0B;"></span>Clearance</span><span class="exec-stage-chip-val">'+m.stageCounts.s2+'</span></div>'+
+            '<div class="exec-stage-chip"><span class="exec-stage-chip-lbl"><span style="width:7px;height:7px;border-radius:50%;background:var(--lime-strong);"></span>Yard</span><span class="exec-stage-chip-val">'+m.stageCounts.s3+'</span></div>'+
+            '<div class="exec-stage-chip"><span class="exec-stage-chip-lbl"><span style="width:7px;height:7px;border-radius:50%;background:#10B981;"></span>Closed</span><span class="exec-stage-chip-val">'+m.stageCounts.s4+'</span></div>'+
+          '</div>'+
         '</div>'+
       '</div>'+
     '</div>';
@@ -11196,7 +12235,7 @@ function renderReports(){
       '<div class="page-subheading">Live fleet performance brief, demurrage exposure analytics &amp; periodic Excel / PDF exports.</div>'+
     '</div>'+
     '<div class="page-actions-group">'+
-      '<button type="button" class="btn-pill btn-pill-secondary" data-act="export-containers-xlsx">Export Full Fleet (.xlsx)</button>'+
+      (can('export') ? '<button type="button" class="btn-pill btn-pill-secondary" data-act="export-containers-xlsx">📥 Export Full Fleet (.xlsx)</button>' : '')+
     '</div>'+
   '</div>';
 
@@ -11209,19 +12248,23 @@ function renderReports(){
     '<div class="filters-bar" style="border-bottom:none;">'+
       '<div class="field"><label>Period Type</label><select data-report-field="periodType">'+
         '<option value="all"'+(rs.periodType==='all'?' selected':'')+'>All Time (Full Fleet)</option>'+
+        '<option value="today"'+(rs.periodType==='today'?' selected':'')+'>Today</option>'+
+        '<option value="yesterday"'+(rs.periodType==='yesterday'?' selected':'')+'>Yesterday</option>'+
+        '<option value="custom"'+(rs.periodType==='custom'?' selected':'')+'>Custom Date Range</option>'+
         '<option value="monthly"'+(rs.periodType==='monthly'?' selected':'')+'>Monthly</option>'+
         '<option value="quarterly"'+(rs.periodType==='quarterly'?' selected':'')+'>Quarterly</option>'+
         '<option value="annual"'+(rs.periodType==='annual'?' selected':'')+'>Annual</option>'+
       '</select></div>'+
+      (rs.periodType==='custom' ? '<div class="field"><label>From Date</label><input type="date" data-report-field="dateFrom" value="'+escapeHtml(rs.dateFrom||getLocalReportDate(0))+'"></div><div class="field"><label>To Date</label><input type="date" data-report-field="dateTo" value="'+escapeHtml(rs.dateTo||getLocalReportDate(0))+'"></div>' : '')+
       (rs.periodType==='monthly' ? '<div class="field"><label>Month</label><select data-report-field="month">'+monthNames.map(function(m,i){return '<option value="'+(i+1)+'"'+(rs.month==(i+1)?' selected':'')+'>'+m+'</option>';}).join('')+'</select></div>' : '')+
       (rs.periodType==='quarterly' ? '<div class="field"><label>Quarter</label><select data-report-field="quarter">'+[1,2,3,4].map(function(q){return '<option value="'+q+'"'+(rs.quarter==q?' selected':'')+'>Q'+q+'</option>';}).join('')+'</select></div>' : '')+
-      (rs.periodType!=='all' ? '<div class="field"><label>Year</label><select data-report-field="year">'+years.map(function(y){return '<option value="'+y+'"'+(rs.year==y?' selected':'')+'>'+y+'</option>';}).join('')+'</select></div>' : '')+
+      ((rs.periodType==='monthly'||rs.periodType==='quarterly'||rs.periodType==='annual') ? '<div class="field"><label>Year</label><select data-report-field="year">'+years.map(function(y){return '<option value="'+y+'"'+(rs.year==y?' selected':'')+'>'+y+'</option>';}).join('')+'</select></div>' : '')+
       (rs.periodType!=='all' ? '<div class="field"><label>Based On</label><select data-report-field="basis">'+
         '<option value="eta"'+(rs.basis==='eta'?' selected':'')+'>ETA Date</option>'+
         '<option value="clearanceDate"'+(rs.basis==='clearanceDate'?' selected':'')+'>Clearance Date</option>'+
         '<option value="emptyReturnDate"'+(rs.basis==='emptyReturnDate'?' selected':'')+'>Empty Return Date</option>'+
       '</select></div>' : '')+
-      '<button class="btn-pill btn-pill-primary" data-act="gen-report">Generate Report</button>'+
+      '<button class="btn-pill btn-pill-primary" data-act="gen-report">✨ Generate Report</button>'+
     '</div>'+
   '</div>';
 
@@ -11230,19 +12273,18 @@ function renderReports(){
     var pm = res.exec || computeExecutiveMetrics(res.rows);
     html += '<div class="panel">'+
       '<div class="panel-head">'+
-        '<div class="panel-title">Period Report — '+escapeHtml(res.range.label)+'</div>'+
+        '<div class="panel-title">Period Report — '+escapeHtml(res.range.label)+' <span class="badge-counter">'+pm.total+'</span></div>'+
         '<div class="page-actions-group">'+
-          '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-report-xlsx">Download Excel (.xlsx)</button>'+
-          '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-report-pdf">Download PDF (.pdf)</button>'+
+          (can('export') ? '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-report-xlsx">📊 Download Excel (.xlsx)</button><button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="export-report-pdf">📄 Download PDF (.pdf)</button>' : '')+
         '</div>'+
       '</div>'+
       '<div class="kpi-row-sub" style="padding:18px 24px 0;margin-bottom:0;">'+
         '<div class="kpi-sub-box"><div class="kpi-sub-num">'+pm.total+'</div><div class="kpi-sub-lbl">Total Containers</div></div>'+
         '<div class="kpi-sub-box"><div class="kpi-sub-num">'+pm.active+'</div><div class="kpi-sub-lbl">Active / In Yard</div></div>'+
         '<div class="kpi-sub-box"><div class="kpi-sub-num" style="color:var(--coral);">'+pm.overdue+'</div><div class="kpi-sub-lbl">Overdue</div></div>'+
-        '<div class="kpi-sub-box"><div class="kpi-sub-num" style="color:var(--lime);">'+pm.returned+'</div><div class="kpi-sub-lbl">Returned</div></div>'+
+        '<div class="kpi-sub-box"><div class="kpi-sub-num" style="color:#34D399;">'+pm.returned+'</div><div class="kpi-sub-lbl">Returned</div></div>'+
         '<div class="kpi-sub-box"><div class="kpi-sub-num">'+pm.compliancePct+'%</div><div class="kpi-sub-lbl">Compliance Rate</div></div>'+
-        '<div class="kpi-sub-box"><div class="kpi-sub-num" style="'+(pm.exposureUsd>0?'color:var(--coral);':'color:var(--lime);')+'">$'+pm.exposureUsd.toLocaleString()+'</div><div class="kpi-sub-lbl">Est. Exposure</div></div>'+
+        '<div class="kpi-sub-box"><div class="kpi-sub-num" style="'+(pm.exposureUsd>0?'color:var(--coral);':'color:#34D399;')+'">$'+pm.exposureUsd.toLocaleString()+'</div><div class="kpi-sub-lbl">Est. Exposure</div></div>'+
       '</div>'+
       '<div class="panel-body flush">'+containerMiniTable(res.rows, 'No containers fall in this period.')+'</div>'+
     '</div>';
@@ -11251,10 +12293,29 @@ function renderReports(){
   return html;
 }
 
+function getLocalReportDate(offsetDays){
+  var d = new Date();
+  if(offsetDays) d.setDate(d.getDate() + Number(offsetDays));
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 function getPeriodRange(){
   var rs = state.reportState;
   if(rs.periodType==='all'){
     return {start:'1900-01-01', end:'2999-12-31', label:'All Time (Full Fleet)'};
+  }
+  if(rs.periodType==='today'){
+    var dt = getLocalReportDate(0);
+    return {start:dt, end:dt, label:'Today ('+fmtDate(dt)+')'};
+  }
+  if(rs.periodType==='yesterday'){
+    var dy = getLocalReportDate(-1);
+    return {start:dy, end:dy, label:'Yesterday ('+fmtDate(dy)+')'};
+  }
+  if(rs.periodType==='custom'){
+    var df = (rs.dateFrom || getLocalReportDate(0)).slice(0,10);
+    var dt2 = (rs.dateTo || df).slice(0,10);
+    if(df > dt2){ var tmp = df; df = dt2; dt2 = tmp; }
+    return {start:df, end:dt2, label:fmtDate(df)+' – '+fmtDate(dt2)};
   }
   var y = Number(rs.year);
   if(rs.periodType==='monthly'){
@@ -11297,6 +12358,8 @@ function generateReport(){
              '&year=' + encodeURIComponent(rs.year) +
              '&month=' + encodeURIComponent(rs.month) +
              '&quarter=' + encodeURIComponent(rs.quarter) +
+             '&dateFrom=' + encodeURIComponent(rs.dateFrom || todayStr()) +
+             '&dateTo=' + encodeURIComponent(rs.dateTo || rs.dateFrom || todayStr()) +
              '&basis=' + encodeURIComponent(rs.basis);
     fetch('api/reports.php' + qs, { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -11356,23 +12419,42 @@ function renderAudit(){
    ============================================================ */
 function renderUsers(){
   var rows = state.users.map(function(u){
+    var role = normalizeRoleName(u.role);
+    var feats = getUserFeatures(u);
+    var enabledList = FEATURE_DEFS.filter(function(f){ return feats[f.key]; });
+    var featHtml = '';
+    if(role === ROLES.ADMIN){
+      featHtml = '<span class="pill pill-returned">All Features Enabled ('+FEATURE_DEFS.length+'/'+FEATURE_DEFS.length+')</span>';
+    } else {
+      var chips = enabledList.slice(0, 4).map(function(f){
+        return '<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-card);color:var(--text-muted);margin:1px 3px 1px 0;">'+escapeHtml(f.label)+'</span>';
+      }).join('');
+      var more = enabledList.length > 4 ? ' <span style="font-size:10px;color:var(--text-subtle);">+'+(enabledList.length-4)+' more</span>' : '';
+      featHtml = '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:2px;"><strong style="font-size:11px;margin-right:6px;color:var(--text-main);">'+enabledList.length+'/'+FEATURE_DEFS.length+'</strong>'+chips+more+'</div>';
+    }
+    var canDeleteThis = state.currentUser && state.currentUser.id !== u.id && !isPrimaryOrLastAdmin(u);
     return '<tr>'+
-      '<td><span style="font-size:18px;margin-right:8px;">'+(u.memoji||'👤')+'</span><strong>'+escapeHtml(u.name)+'</strong>'+(state.currentUser.id===u.id?' <span style="color:var(--text-subtle);">(You)</span>':'')+'</td>'+
+      '<td><span style="font-size:18px;margin-right:8px;">'+(u.memoji||'👤')+'</span><strong>'+escapeHtml(u.name)+'</strong>'+(state.currentUser&&state.currentUser.id===u.id?' <span style="color:var(--text-subtle);">(You)</span>':'')+'</td>'+
+      '<td><code style="font-size:12px;color:var(--text-muted);">@'+escapeHtml(u.username || '—')+'</code></td>'+
       '<td>'+escapeHtml(u.email||'—')+'</td>'+
-      '<td><span class="pill pill-active">'+escapeHtml(u.role)+'</span></td>'+
+      '<td><span class="pill pill-active">'+escapeHtml(role)+'</span></td>'+
+      '<td>'+featHtml+'</td>'+
       '<td>'+(u.active===false?'<span class="pill pill-pending">Inactive</span>':'<span class="pill pill-returned">Active</span>')+'</td>'+
-      '<td class="rowactions"><button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="edit-user" data-id="'+u.id+'">Edit</button></td>'+
+      '<td class="rowactions" style="white-space:nowrap;">'+
+        '<button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="edit-user" data-id="'+u.id+'">Edit / Permissions</button>'+
+        (canDeleteThis ? ' <button class="btn-pill btn-pill-secondary btn-pill-sm" data-act="delete-user" data-id="'+u.id+'" style="color:#f87171;border-color:rgba(248,113,113,0.35);">Delete</button>' : '')+
+      '</td>'+
     '</tr>';
   }).join('');
 
   return '<div class="panel">'+
     '<div class="panel-head">'+
-      '<div class="panel-title">Operator Accounts <span class="badge-counter">'+state.users.length+'</span></div>'+
+      '<div class="panel-title">Operator Accounts &amp; Feature Permissions <span class="badge-counter">'+state.users.length+'</span></div>'+
       '<button class="btn-pill btn-pill-primary btn-pill-sm" data-act="open-add-user">+ Add Operator</button>'+
     '</div>'+
-    '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Enabled Features</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<div style="padding:18px 24px;border-top:1px solid var(--border-card);font-size:12px;color:var(--text-muted);">'+
-      'Admin accounts have full control over containers, users and settings. Managers can add/edit and export reports. Staff have daily operations access.'+
+      'Only the Admin account is provisioned by default. Create <strong>Manager</strong> or <strong>Staff</strong> operator accounts and enable or disable individual pages and actions per operator.'+
     '</div>'+
   '</div>';
 }
@@ -12820,19 +13902,10 @@ function renderContainerModal(id){
 
   c = c || (importedRow ? Object.assign({}, defaultValues, importedRow) : defaultValues);
 
-  var tabsHtml = isNew ? '<div class="tabs" style="margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">'+
-    '<div style="display:flex; gap:6px;">'+
-      '<div class="tab'+(mode==='single'?' active':'')+'" data-act="set-add-mode" data-id="single">Single Container</div>'+
-      '<div class="tab'+(mode==='bulk'?' active':'')+'" data-act="set-add-mode" data-id="bulk">Bulk Add (Multiple Containers)</div>'+
-    '</div>'+
-    '<div style="display:flex; align-items:center; gap:8px;">'+
-      '<input type="file" id="modalExcelFileInput" accept=".xlsx,.xls,.csv" style="display:none;">'+
-      '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="trigger-modal-excel" style="display:inline-flex; align-items:center; gap:6px; font-weight:700; background:var(--mint-light); color:var(--forest); border:1.5px solid var(--mint); padding:6px 14px; cursor:pointer;" title="Upload Excel spreadsheet to auto-fill fields">'+
-        '📊 Import Excel (.xlsx)'+
-      '</button>'+
-      '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="download-sample-template" style="display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:6px 10px; cursor:pointer;" title="Download sample template">'+
-        '📥 Template'+
-      '</button>'+
+  var tabsHtml = isNew ? '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">'+
+    '<div class="cm-mode-switch">'+
+      '<div class="cm-mode-pill'+(mode==='single'?' active':'')+'" data-act="set-add-mode" data-id="single">Single Container</div>'+
+      '<div class="cm-mode-pill'+(mode==='bulk'?' active':'')+'" data-act="set-add-mode" data-id="bulk">Bulk Add (Multiple Containers)</div>'+
     '</div>'+
   '</div>' : '';
 
@@ -12888,14 +13961,43 @@ function renderContainerModal(id){
   var s2ReadOnly = !canEditS2;
   var s3ReadOnly = !canEditS3;
 
-  return '<div class="overlay"><div class="modal" style="max-width:1040px;width:95%;">'+
+  var curStageVal = isNew ? STAGE.STAGE1 : computeStage(c);
+  var defaultStageTab = (state.modal && state.modal.stageTab)
+    ? state.modal.stageTab
+    : (curStageVal === STAGE.STAGE3 || curStageVal === STAGE.STAGE4 ? 3 : (curStageVal === STAGE.STAGE2 ? 2 : 1));
+
+  var stageTabsBarHtml = '<div class="cm-stage-tabs" id="cmStageTabs">'+
+    '<button type="button" class="cm-stage-tab is-stage-1'+(defaultStageTab===1?' active':'')+'" data-stage-tab="1" onclick="window.switchContainerModalStageTab(1)">'+
+      '<div class="cm-stage-tab-left">'+
+        '<span class="cm-stage-step-num">01</span>'+
+        '<div style="min-width:0;"><span class="cm-stage-tab-kicker">Stage 1</span><span class="cm-stage-tab-title">🚢 Intake &amp; Manifest</span></div>'+
+      '</div>'+
+      '<span class="cm-stage-role-dot" title="'+(canEditS1?'Editable':'Read Only')+'">'+(canEditS1?'✍️ Edit':'🔒 View')+'</span>'+
+    '</button>'+
+    '<button type="button" class="cm-stage-tab is-stage-2'+(defaultStageTab===2?' active':'')+'" data-stage-tab="2" onclick="window.switchContainerModalStageTab(2)">'+
+      '<div class="cm-stage-tab-left">'+
+        '<span class="cm-stage-step-num">02</span>'+
+        '<div style="min-width:0;"><span class="cm-stage-tab-kicker">Stage 2</span><span class="cm-stage-tab-title">📋 Customs Clearance</span></div>'+
+      '</div>'+
+      '<span class="cm-stage-role-dot" title="'+(canEditS2?'Editable':'Read Only')+'">'+(canEditS2?'✍️ Edit':'🔒 View')+'</span>'+
+    '</button>'+
+    '<button type="button" class="cm-stage-tab is-stage-3'+(defaultStageTab===3?' active':'')+'" data-stage-tab="3" onclick="window.switchContainerModalStageTab(3)">'+
+      '<div class="cm-stage-tab-left">'+
+        '<span class="cm-stage-step-num">03</span>'+
+        '<div style="min-width:0;"><span class="cm-stage-tab-kicker">Stage 3</span><span class="cm-stage-tab-title">🏗️ Yard &amp; Demurrage</span></div>'+
+      '</div>'+
+      '<span class="cm-stage-role-dot" title="'+(canEditS3?'Editable':'Read Only')+'">'+(canEditS3?'✍️ Edit':'🔒 View')+'</span>'+
+    '</button>'+
+  '</div>';
+
+  return '<div class="overlay"><div class="modal cm-modal-enhanced" style="max-width:1040px;width:95%;">'+
     '<div class="modal-head">'+
       '<div><h3>'+(isNew?(mode==='bulk'?'Bulk Add Shipments':'New Shipment Entry'):'Edit Container '+escapeHtml(c.containerNo||c.jobNo))+'</h3></div>'+
       '<div style="display:flex;align-items:center;gap:10px;">'+
         '<button class="circle-btn" data-act="close-modal">✕</button>'+
       '</div>'+
     '</div>'+
-    '<form id="containerForm">'+
+    '<form id="containerForm" novalidate>'+
     '<div class="modal-body">'+
       '<datalist id="commonLoadPortsList">' +
         '<option value="Singapore (SGSIN)">' +
@@ -12922,164 +14024,170 @@ function renderContainerModal(id){
       '</datalist>' +
       tabsHtml+
       importedBanner+
+      stageTabsBarHtml+
       '<input type="hidden" name="id" value="'+(c.id||'')+'">'+
       '<input type="hidden" name="formMode" value="'+mode+'">'+
 
-      '<!-- STAGE 1: Uploading Data from Excel file -->'+
-      '<div class="formsection modal-stage-box stage-box-1">'+
-        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'+
-          '<div>'+
-            '<span class="stage-box-kicker" style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#0284C7;text-transform:uppercase;display:block;margin-bottom:2px;">STAGE - 1</span>'+
-            '<span class="stage-box-heading" style="font-size:13.5px;font-weight:800;color:#0369A1;display:flex;align-items:center;gap:6px;">'+
-              '<span style="font-size:15px;">🚢</span> Uploading Data from Excel file'+
-            '</span>'+
-          '</div>'+
-          '<div style="display:flex;align-items:center;gap:6px;">'+
-            '<span class="stage-box-pill" style="font-size:11px;font-weight:700;font-family:var(--font-mono, monospace);padding:2px 8px;border-radius:4px;background:#E0F2FE;color:#0369A1;border:1px solid #BAE6FD;">'+
-              'Intake Data'+
-            '</span>'+
-            '<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:' + (canEditS1 ? 'var(--green-bg);color:var(--green-text);border:1px solid rgba(16,185,129,0.35);' : 'var(--bg-subtle);color:var(--text-muted);border:1px solid var(--border-card);') + '">'+
-              (canEditS1 ? '✍️ Shipping Lead / Admin' : '🔒 Read Only (Shipping Lead)')+
-            '</span>'+
-          '</div>'+
+      '<!-- STAGE 1: Intake & Manifest -->'+
+      '<div id="cmStagePane1" class="cm-stage-pane" style="display:'+(defaultStageTab===1?'block':'none')+';">'+
+      (s1ReadOnly ? '<div class="cm-readonly-banner"><span>🔒 Stage 1 fields are locked in read-only mode for your account.</span><span>Intake Data</span></div>' : '')+
+      '<div class="cm-group-card is-accent-blue">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">📄</span><span>Manifest &amp; Reference</span></div>'+
+          '<span class="cm-group-tag">Required *</span>'+
+        '</div>'+
+        '<div class="grid2">'+
+          field('Invoice # *','text','invoiceNo',c.invoiceNo||'',false,s1ReadOnly)+
+          field('PPL #','text','pplNo',c.pplNo||'',false,s1ReadOnly)+
+        '</div>'+
+        (mode==='bulk'
+          ? '<div class="field" style="margin-top:12px;"><label>Container Numbers (Optional in Stage 1 — can enter in Stage 2)</label>'+
+              '<textarea name="containerNumbers" id="stage1ContainerNumbersInp" rows="3" placeholder="SWIU1234567\nMSKU7654321" '+(s1ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+escapeHtml(bulkNumbers)+'</textarea>'+
+            '</div>'
+          : '')+
+      '</div>'+
+      '<div class="cm-group-card">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">🚢</span><span>Vessel &amp; Schedule</span></div>'+
+          '<span class="cm-group-tag">ETD / ETA Dates</span>'+
+        '</div>'+
+        '<div class="grid2">'+
+          field('Vessel','text','vesselName',c.vesselName,false,s1ReadOnly)+
+          field('Voyage','text','voyageNo',c.voyageNo,false,s1ReadOnly)+
+        '</div>'+
+        '<div class="grid2" style="margin-top:12px;">'+
+          field('ETD','date','etd',c.etd||'',false,s1ReadOnly)+
+          field('ETA','date','eta',c.eta||'',false,s1ReadOnly)+
         '</div>'+
       '</div>'+
-      (mode==='bulk'
-        ? '<div class="grid2" style="margin-top:10px;">'+
-            field('Invoice # *','text','invoiceNo',c.invoiceNo||'',true,s1ReadOnly)+
-            field('PPL #','text','pplNo',c.pplNo||'',false,s1ReadOnly)+
-          '</div>'+
-          '<div class="field" style="margin-top:10px;"><label>Container Numbers (Optional in Stage 1 - can enter in Stage 2)</label>'+
-            '<textarea name="containerNumbers" id="stage1ContainerNumbersInp" rows="4" placeholder="SWIU1234567\nMSKU7654321" '+(s1ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+escapeHtml(bulkNumbers)+'</textarea>'+
-          '</div>'
-        : '<div class="grid2" style="margin-top:10px;">'+
-            field('Invoice # *','text','invoiceNo',c.invoiceNo||'',true,s1ReadOnly)+
-            field('PPL #','text','pplNo',c.pplNo||'',false,s1ReadOnly)+
-          '</div>'
-      )+
-      '<div class="grid2" style="margin-top:10px;">'+
-        field('Vessel','text','vesselName',c.vesselName,false,s1ReadOnly)+
-        field('Voyage','text','voyageNo',c.voyageNo,false,s1ReadOnly)+
-      '</div>'+
-      '<div class="grid2" style="margin-top:10px;">'+
-        field('ETD','date','etd',c.etd||'',false,s1ReadOnly)+
-        field('ETA','date','eta',c.eta||'',false,s1ReadOnly)+
-      '</div>'+
-      '<div class="grid2" style="margin-top:10px;">'+
-        field('Load Port','text','loadPort',c.loadPort||'',false,s1ReadOnly,'commonLoadPortsList')+
-        '<div class="field"><label>Discharge Port</label><input type="text" name="dischargePort" list="commonDischargePortsList" value="'+escapeHtml(c.dischargePort||'')+'" oninput="window.handleDischargePortChange(this)" onchange="window.handleDischargePortChange(this)" '+(s1ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'></div>'+
-      '</div>'+
-      '<div class="grid3" style="margin-top:10px;">'+
-        field('Shipping Line','text','shippingLine',c.shippingLine||'Swire Shipping',false,s1ReadOnly)+
-        '<div class="field"><label>Type of Container <span style="font-size:10px;color:var(--text-muted);font-weight:normal;">(20ft / 40ft)</span></label>'+
-          '<input type="text" name="containerType" value="'+escapeHtml(c.containerType||c.notes||'')+'" placeholder="e.g. 40ft HC (High Cube)" '+(s1ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+
+      '<div class="cm-group-card" style="margin-bottom:4px;">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">🌐</span><span>Routing &amp; Cargo Details</span></div>'+
+          '<span class="cm-group-tag">Ports &amp; Equipment</span>'+
         '</div>'+
-        field('Product Desc','text','productDescription',c.productDescription||c.brand||'',false,s1ReadOnly)+
+        '<div class="grid2">'+
+          field('Load Port','text','loadPort',c.loadPort||'',false,s1ReadOnly,'commonLoadPortsList')+
+          '<div class="field"><label>Discharge Port</label><input type="text" name="dischargePort" list="commonDischargePortsList" value="'+escapeHtml(c.dischargePort||'')+'" placeholder="Select or type port..." oninput="window.handleDischargePortChange(this)" onchange="window.handleDischargePortChange(this)" '+(s1ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'></div>'+
+        '</div>'+
+        '<div class="grid3" style="margin-top:12px;">'+
+          field('Shipping Line','text','shippingLine',c.shippingLine||'Swire Shipping',false,s1ReadOnly)+
+          '<div class="field"><label>Type of Container <span style="font-size:10px;color:var(--text-subtle);font-weight:500;">(20ft / 40ft)</span></label>'+
+            '<input type="text" name="containerType" value="'+escapeHtml(c.containerType||c.notes||'')+'" placeholder="e.g. 40ft HC (High Cube)" '+(s1ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+
+          '</div>'+
+          field('Product Desc','text','productDescription',c.productDescription||c.brand||'',false,s1ReadOnly)+
+        '</div>'+
+      '</div>'+
       '</div>'+
 
       '<!-- STAGE 2: CUSTOMS CLEARANCE -->'+
-      '<div class="formsection modal-stage-box stage-box-2">'+
-        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'+
-          '<div>'+
-            '<span class="stage-box-kicker" style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#EA580C;text-transform:uppercase;display:block;margin-bottom:2px;">STAGE - 2</span>'+
-            '<span class="stage-box-heading" style="font-size:13.5px;font-weight:800;color:#C2410C;display:flex;align-items:center;gap:6px;">'+
-              '<span style="font-size:15px;">📋</span> Stage 2: Customs Clearance Milestones &amp; Port Storage'+
-            '</span>'+
+      '<div id="cmStagePane2" class="cm-stage-pane" style="display:'+(defaultStageTab===2?'block':'none')+';">'+
+      (s2ReadOnly ? '<div class="cm-readonly-banner"><span>🔒 Stage 2 customs fields are locked in read-only mode for your account.</span><span>Customs Clearance</span></div>' : '')+
+      '<div class="cm-group-card is-accent-amber">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">🪪</span><span>Customs &amp; Container Identifiers</span></div>'+
+          '<span class="cm-group-tag">Stage 2 Assignment</span>'+
+        '</div>'+
+        '<div class="grid3">'+
+          field('Container No. (Assigned in Stage 2)','text','containerNo',c.containerNo||bulkNumbers||'',false,s2ReadOnly)+
+          field('Job No. (Assigned in Stage 2)','text','jobNo',c.jobNo||'',false,s2ReadOnly)+
+          field('Bill of Lading # (B/L)','text','billNo',c.billNo||'',false,s2ReadOnly)+
+        '</div>'+
+      '</div>'+
+      '<div class="cm-group-card">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">📋</span><span>Regulatory Approvals &amp; Job Registration</span></div>'+
+          '<span class="cm-group-tag">Milestones 1 – 5</span>'+
+        '</div>'+
+        '<div class="grid2">'+
+          field('1. EFM JOB REG','date','efmJobRegDate',c.efmJobRegDate||c.jobRegisterDate,false,s2ReadOnly)+
+          field('2. Draft Approval','date','draftApprovalDate',c.draftApprovalDate,false,s2ReadOnly)+
+        '</div>'+
+        '<div class="grid3" style="margin-top:12px;">'+
+          fieldWithNa('3. GST Except Appl','date','gstExceptApplDate',c.gstExceptApplDate,!!c.gstExceptApplNa,s2ReadOnly)+
+          fieldWithNa('4. IRC Approval','date','ircApprovalDate',c.ircApprovalDate,!!c.ircApprovalNa,s2ReadOnly)+
+          fieldWithNa('5. Customs Approval','date','customsApprovalDate',c.customsApprovalDate,!!c.customsApprovalNa,s2ReadOnly)+
+        '</div>'+
+      '</div>'+
+      '<div class="cm-group-card" style="margin-bottom:4px;">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">💳</span><span>Payments, Release &amp; Port Storage</span></div>'+
+          '<span class="cm-group-tag">Milestones 6 – 10 &amp; Storage</span>'+
+        '</div>'+
+        '<div class="grid2">'+
+          field('6. Assessment Paid','date','assessmentDate',c.assessmentDate||c.assessmentPaidDate,false,s2ReadOnly)+
+          field('7. Wharfage Paid','date','whChargesPaidDate',c.whChargesPaidDate||c.wharfagePaidDate||c.voyagePayment,false,s2ReadOnly)+
+        '</div>'+
+        '<div class="grid3" style="margin-top:12px;">'+
+          field('8. NAQIA PTL','date','ptlDate',c.ptlDate||c.naqiaPtlDate,false,s2ReadOnly)+
+          field('9. Delivery Order','date','deliveryOrder',c.deliveryOrder||c.doIssueDate,false,s2ReadOnly)+
+          field('10. Gate Pass','date','gatePass',c.gatePass||c.gpIssueDate,false,s2ReadOnly)+
+        '</div>'+
+        '<div class="grid2" style="margin-top:12px;">'+
+          '<div class="field"><label>Full Discharge Date / Rate</label>'+
+            '<div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:8px;">'+
+              '<input type="date" name="fullDischargeDate" value="'+escapeHtml(c.fullDischargeDate||'')+'" placeholder="Discharge Date" onchange="window.updateStage2PortStorageCalc()" '+(s2ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+
+              '<input type="text" name="dischargeRate" value="'+escapeHtml(c.dischargeRate||'')+'" placeholder="Rate / Allowance" '+(s2ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+
+            '</div>'+
           '</div>'+
-          '<div style="display:flex;align-items:center;gap:6px;">'+
-            '<span class="stage-box-pill" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FFEDD5;color:#C2410C;border:1px solid #FED7AA;">'+
-              'Customs Clearance'+
-            '</span>'+
-            '<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:' + (canEditS2 ? 'var(--green-bg);color:var(--green-text);border:1px solid rgba(16,185,129,0.35);' : 'var(--bg-subtle);color:var(--text-muted);border:1px solid var(--border-card);') + '">'+
-              (canEditS2 ? '✍️ Customs / Manager' : '🔒 Read Only (Customs Lead)')+
-            '</span>'+
+          '<div class="field"><label>Port Storage (Auto: Gate Pass vs Full Discharge)</label>'+
+            '<div class="calc-display-danger" id="calcPortStorageDaysDisplay">'+
+              (portStorageDays + ' Days')+
+            '</div>'+
           '</div>'+
         '</div>'+
       '</div>'+
-      '<div class="grid3 stage-id-grid">'+
-        field('Container No. (Assigned in Stage 2)','text','containerNo',c.containerNo||bulkNumbers||'',false,s2ReadOnly)+
-        field('Job No. (Assigned in Stage 2)','text','jobNo',c.jobNo||'',false,s2ReadOnly)+
-        field('Bill of Lading # (B/L)','text','billNo',c.billNo||'',false,s2ReadOnly)+
-      '</div>'+
-      '<div class="grid2" style="margin-top:10px;">'+
-        field('1. EFM JOB REG','date','efmJobRegDate',c.efmJobRegDate||c.jobRegisterDate,false,s2ReadOnly)+
-        field('2. Draft Approval','date','draftApprovalDate',c.draftApprovalDate,false,s2ReadOnly)+
-      '</div>'+
-      '<div class="grid3" style="margin-top:10px;">'+
-        fieldWithNa('3. GST Except Appl','date','gstExceptApplDate',c.gstExceptApplDate,!!c.gstExceptApplNa,s2ReadOnly)+
-        fieldWithNa('4. IRC Approval','date','ircApprovalDate',c.ircApprovalDate,!!c.ircApprovalNa,s2ReadOnly)+
-        fieldWithNa('5. Customs Approval','date','customsApprovalDate',c.customsApprovalDate,!!c.customsApprovalNa,s2ReadOnly)+
-      '</div>'+
-      '<div class="grid2" style="margin-top:10px;">'+
-        field('6. Assessment Paid','date','assessmentDate',c.assessmentDate||c.assessmentPaidDate,false,s2ReadOnly)+
-        field('7. Wharfage Paid','date','whChargesPaidDate',c.whChargesPaidDate||c.wharfagePaidDate||c.voyagePayment,false,s2ReadOnly)+
-      '</div>'+
-      '<div class="grid3" style="margin-top:10px;">'+
-        field('8. NAQIA PTL','date','ptlDate',c.ptlDate||c.naqiaPtlDate,false,s2ReadOnly)+
-        field('9. Delivery Order','date','deliveryOrder',c.deliveryOrder||c.doIssueDate,false,s2ReadOnly)+
-        field('10. Gate Pass','date','gatePass',c.gatePass||c.gpIssueDate,false,s2ReadOnly)+
-      '</div>'+
-      '<div class="grid2" style="margin-top:10px;">'+
-        '<div class="field"><label>Full Discharge Date / Rate</label>'+
-          '<div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:6px;">'+
-            '<input type="date" name="fullDischargeDate" value="'+escapeHtml(c.fullDischargeDate||'')+'" placeholder="Discharge Date" onchange="window.updateStage2PortStorageCalc()" '+(s2ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+
-            '<input type="text" name="dischargeRate" value="'+escapeHtml(c.dischargeRate||'')+'" placeholder="Rate / Allowance" '+(s2ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+
-          '</div>'+
-        '</div>'+
-        '<div class="field"><label>Port Storage (Auto: Gate Pass vs Full Discharge)</label>'+
-          '<div class="calc-display-danger" id="calcPortStorageDaysDisplay">'+
-            (portStorageDays + ' Days')+
-          '</div>'+
-        '</div>'+
       '</div>'+
 
       '<!-- STAGE 3: CONTAINER CONTROL -->'+
-      '<div class="formsection modal-stage-box stage-box-3">'+
-        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'+
-          '<div>'+
-            '<span class="stage-box-kicker" style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#E11D48;text-transform:uppercase;display:block;margin-bottom:2px;">STAGE - 3</span>'+
-            '<span class="stage-box-heading" style="font-size:13.5px;font-weight:800;color:#BE123C;display:flex;align-items:center;gap:6px;">'+
-              '<span style="font-size:15px;">🏗️</span> Stage 3: Container Control, Demurrage &amp; Empty Return'+
-            '</span>'+
-          '</div>'+
-          '<div style="display:flex;align-items:center;gap:6px;">'+
-            '<span class="stage-box-pill" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FFE4E6;color:#BE123C;border:1px solid #FECDD3;">'+
-              'Yard Control'+
-            '</span>'+
-            '<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:' + (canEditS3 ? 'var(--green-bg);color:var(--green-text);border:1px solid rgba(16,185,129,0.35);' : 'var(--bg-subtle);color:var(--text-muted);border:1px solid var(--border-card);') + '">'+
-              (canEditS3 ? '✍️ Yard Ops (Staff)' : '🔒 Read Only (Yard Ops)')+
-            '</span>'+
-          '</div>'+
+      '<div id="cmStagePane3" class="cm-stage-pane" style="display:'+(defaultStageTab===3?'block':'none')+';">'+
+      (s3ReadOnly ? '<div class="cm-readonly-banner"><span>🔒 Stage 3 yard fields are locked in read-only mode for your account.</span><span>Yard Control</span></div>' : '')+
+      '<div class="cm-group-card is-accent-rose">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">📍</span><span>Yard Delivery &amp; Unloading</span></div>'+
+          '<span class="cm-group-tag">Steps 1 – 3</span>'+
+        '</div>'+
+        '<div class="grid2">'+
+          '<div class="field"><label id="containerFormLocLabel">Container Location ('+getLocationSummaryForPort(c.dischargePort)+')</label><select name="location" '+(s3ReadOnly?'disabled style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+locationOpts+'</select></div>'+
+          (s3ReadOnly ? '<input type="hidden" name="location" value="'+escapeHtml(c.location||LOCATIONS.PANAMEX)+'">' : '')+
+          field('1. Full Delivery to PMX','date','fullDeliveryToPmxDate',c.fullDeliveryToPmxDate,false,s3ReadOnly)+
+        '</div>'+
+        '<div class="grid2" style="margin-top:12px;">'+
+          field('2. Unloading - Starts','date','unloadingStartsDate',c.unloadingStartsDate,false,s3ReadOnly)+
+          field('3. Unloading Completed','date','unloadingDate',c.unloadingDate||c.unloadingCompletedDate,false,s3ReadOnly)+
         '</div>'+
       '</div>'+
-      '<div class="grid2" style="margin-top:10px;">'+
-        '<div class="field"><label id="containerFormLocLabel">Container Location ('+getLocationSummaryForPort(c.dischargePort)+')</label><select name="location" '+(s3ReadOnly?'disabled style="background:var(--bg-hover);cursor:not-allowed;"':'')+'>'+locationOpts+'</select></div>'+
-        (s3ReadOnly ? '<input type="hidden" name="location" value="'+escapeHtml(c.location||LOCATIONS.PANAMEX)+'">' : '')+
-        field('1. Full Delivery to PMX','date','fullDeliveryToPmxDate',c.fullDeliveryToPmxDate,false,s3ReadOnly)+
+      '<div class="cm-group-card">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">⏱️</span><span>Empty Return &amp; Demurrage Clock</span></div>'+
+          '<span class="cm-group-tag">Steps 4 – 6 &amp; Free Days</span>'+
+        '</div>'+
+        '<div class="grid3">'+
+          field('4. Empty Request Collection','date','emptyRequestCollectionDate',c.emptyRequestCollectionDate,false,s3ReadOnly)+
+          field('5. Empty Collected','date','emptyReturnDate',c.emptyReturnDate||c.emptyCollectedDate,false,s3ReadOnly)+
+          field('6. EIR Issue Date','date','eirDate',c.eirDate||c.eirIssueDate,false,s3ReadOnly)+
+        '</div>'+
+        '<div class="grid3" style="margin-top:12px;">'+
+          '<div class="field"><label>Free Days (Default: 21)</label><input type="number" name="freeDays" value="'+(c.freeDays||21)+'" min="1" max="90" onchange="window.updateStage3DemurrageCalc()" '+(s3ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'></div>'+
+          '<div class="field"><label>Free Days Due (Discharge + Free Days)</label><div class="calc-display-danger" id="calcDueDateDisplay">'+(calculatedDue?fmtDate(calculatedDue):'—')+'</div></div>'+
+          '<div class="field"><label>Remaining Free Days (Auto vs Today)</label><div class="calc-display-neutral" id="calcRemainingDaysDisplay">'+(remainingDays!==null?(remainingDays+' Days'):'—')+'</div></div>'+
+        '</div>'+
       '</div>'+
-      '<div class="grid2" style="margin-top:10px;">'+
-        field('2. Unloading - Starts','date','unloadingStartsDate',c.unloadingStartsDate,false,s3ReadOnly)+
-        field('3. Unloading Completed','date','unloadingDate',c.unloadingDate||c.unloadingCompletedDate,false,s3ReadOnly)+
+      '<div class="cm-group-card" style="margin-bottom:4px;">'+
+        '<div class="cm-group-head">'+
+          '<div class="cm-group-title"><span class="cm-group-ico">🚛</span><span>Dispatch &amp; Status Control</span></div>'+
+          '<span class="cm-group-tag">EIR &amp; Override</span>'+
+        '</div>'+
+        '<div class="grid3">'+
+          field('EIR # (Receipt)','text','receiptNo',c.receiptNo||c.receiptNumber||c.eirNo||'',false,s3ReadOnly)+
+          field('Driver Name','text','driverName',c.driverName||'',false,s3ReadOnly)+
+          field('Truck Reg #','text','truckRegNo',c.truckRegNo||'',false,s3ReadOnly)+
+        '</div>'+
+        '<div style="margin-top:12px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">'+
+          '<div class="field" style="flex:1;min-width:240px;"><label>Status Control</label><select name="status" id="statusSelect" '+(c.statusLocked && !s3ReadOnly?'':'disabled')+'>'+statusOpts+'</select></div>'+
+          '<div style="padding-bottom:9px;"><label class="checkline"><input type="checkbox" name="statusLocked" id="statusLockChk" '+(c.statusLocked?'checked':'')+' '+(s3ReadOnly?'disabled':'')+' onclick="document.getElementById(\'statusSelect\').disabled=!this.checked;"> Manual Status Override</label></div>'+
+        '</div>'+
       '</div>'+
-      '<div class="grid3" style="margin-top:10px;">'+
-        field('4. Empty Request Collection','date','emptyRequestCollectionDate',c.emptyRequestCollectionDate,false,s3ReadOnly)+
-        field('5. Empty Collected','date','emptyReturnDate',c.emptyReturnDate||c.emptyCollectedDate,false,s3ReadOnly)+
-        field('6. EIR Issue Date','date','eirDate',c.eirDate||c.eirIssueDate,false,s3ReadOnly)+
       '</div>'+
-      '<div class="grid3" style="margin-top:10px;">'+
-        '<div class="field"><label>Free Days (Default: 21)</label><input type="number" name="freeDays" value="'+(c.freeDays||21)+'" min="1" max="90" onchange="window.updateStage3DemurrageCalc()" '+(s3ReadOnly?'readonly tabindex="-1" style="background:var(--bg-hover);cursor:not-allowed;"':'')+'></div>'+
-        '<div class="field"><label>Free Days Due (Discharge + Free Days)</label><div class="calc-display-danger" id="calcDueDateDisplay">'+(calculatedDue?fmtDate(calculatedDue):'—')+'</div></div>'+
-        '<div class="field"><label>Remaining Free Days (Auto vs Today)</label><div class="calc-display-neutral" id="calcRemainingDaysDisplay">'+(remainingDays!==null?(remainingDays+' Days'):'—')+'</div></div>'+
-      '</div>'+
-      '<div class="grid3" style="margin-top:10px;">'+
-        field('EIR # (Receipt)','text','receiptNo',c.receiptNo||c.receiptNumber||c.eirNo||'',false,s3ReadOnly)+
-        field('Driver Name','text','driverName',c.driverName||'',false,s3ReadOnly)+
-        field('Truck Reg #','text','truckRegNo',c.truckRegNo||'',false,s3ReadOnly)+
-      '</div>'+
-      '<div style="margin-top:10px;">'+
-        '<div class="field"><label>Status Control</label><select name="status" id="statusSelect" '+(c.statusLocked && !s3ReadOnly?'':'disabled')+'>'+statusOpts+'</select></div>'+
-      '</div>'+
-      '<div style="margin-top:6px;"><label class="checkline"><input type="checkbox" name="statusLocked" id="statusLockChk" '+(c.statusLocked?'checked':'')+' '+(s3ReadOnly?'disabled':'')+' onclick="document.getElementById(\'statusSelect\').disabled=!this.checked;"> Manual Status Override</label></div>'+
 
     '</div>'+
     '<div class="modal-foot">'+
@@ -13090,6 +14198,16 @@ function renderContainerModal(id){
       '</div>'+
     '</div></form></div></div>';
 }
+window.switchContainerModalStageTab = function(tabNum){
+  var n = Number(tabNum) || 1;
+  if(state.modal) state.modal.stageTab = n;
+  [1, 2, 3].forEach(function(idx){
+    var pane = document.getElementById('cmStagePane' + idx);
+    if(pane) pane.style.display = (idx === n) ? 'block' : 'none';
+    var btn = document.querySelector('#cmStageTabs [data-stage-tab="' + idx + '"]');
+    if(btn) btn.classList.toggle('active', idx === n);
+  });
+};
 
 function field(label, type, name, value, req, readOnly, listId){
   var roAttr = readOnly ? ' readonly tabindex="-1" style="background:var(--bg-hover,#F8FAFC);color:var(--text-muted,#64748B);cursor:not-allowed;"' : '';
@@ -13123,24 +14241,84 @@ function renderConfirmDeleteModal(id){
   '</div></div>';
 }
 
+var applyUserModalRolePreset = window.applyUserModalRolePreset = function(roleVal){
+  var norm = normalizeRoleName(roleVal);
+  var isAdmin = (norm === ROLES.ADMIN);
+  var defaults = getDefaultFeaturesForRole(norm);
+  var box = document.getElementById('userFeaturesMatrix');
+  var note = document.getElementById('userAdminFeatNote');
+  var quickBtns = document.getElementById('userFeatQuickBtns');
+  if(note) note.style.display = isAdmin ? 'block' : 'none';
+  if(quickBtns) quickBtns.style.display = isAdmin ? 'none' : 'flex';
+  if(!box) return;
+  box.querySelectorAll('input[type="checkbox"][data-feat-key]').forEach(function(cb){
+    var k = cb.getAttribute('data-feat-key');
+    cb.checked = isAdmin ? true : !!defaults[k];
+    cb.disabled = isAdmin;
+  });
+}
+function setUserModalFeaturesAll(checked){
+  var box = document.getElementById('userFeaturesMatrix');
+  if(!box) return;
+  box.querySelectorAll('input[type="checkbox"][data-feat-key]').forEach(function(cb){
+    if(!cb.disabled) cb.checked = !!checked;
+  });
+}
 function renderUserModal(id){
   var u = id ? state.users.filter(function(x){return x.id===id;})[0] : null;
   var isNew = !u;
-  u = u || {name:'',email:'',role:ROLES.STAFF,active:true,memoji:'👤'};
-  var roleOpts = [ROLES.ADMIN,ROLES.MANAGER,ROLES.STAFF].map(function(r){return '<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+r+'</option>';}).join('');
+  u = u || {name:'',username:'',email:'',role:ROLES.STAFF,active:true,memoji:'👤',features:getDefaultFeaturesForRole(ROLES.STAFF)};
+  var role = normalizeRoleName(u.role);
+  var isAdmin = (role === ROLES.ADMIN);
+  var feats = getUserFeatures(u);
+  var roleOpts = [ROLES.ADMIN,ROLES.MANAGER,ROLES.STAFF].map(function(r){return '<option value="'+r+'"'+(role===r?' selected':'')+'>'+r+'</option>';}).join('');
+  var canDeleteThis = !isNew && state.currentUser && state.currentUser.id !== u.id && !isPrimaryOrLastAdmin(u);
 
-  return '<div class="overlay"><div class="modal" style="max-width:440px;">'+
-    '<div class="modal-head"><h3>'+(isNew?'Add Operator':'Edit Operator')+'</h3><button class="circle-btn" data-act="close-modal">✕</button></div>'+
-    '<form id="userForm"><div class="modal-body">'+
+  var groups = ['Pages & Modules', 'Operational Actions'];
+  var matrixHtml = groups.map(function(grp){
+    var items = FEATURE_DEFS.filter(function(f){ return f.group === grp; }).map(function(f){
+      return '<label class="checkline" style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border:1px solid var(--border-card);border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;">'+
+        '<input type="checkbox" name="feat_'+f.key+'" data-feat-key="'+f.key+'" '+(feats[f.key]?'checked':'')+(isAdmin?' disabled':'')+' style="margin-top:2px;">'+
+        '<span><div style="font-size:12px;font-weight:600;color:var(--text-main);line-height:1.25;">'+escapeHtml(f.label)+'</div>'+
+        '<div style="font-size:11px;color:var(--text-subtle);line-height:1.3;margin-top:2px;">'+escapeHtml(f.desc)+'</div></span>'+
+      '</label>';
+    }).join('');
+    return '<div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px;">'+grp+'</div>'+
+      '<div style="display:flex;flex-direction:column;gap:6px;">'+items+'</div></div>';
+  }).join('');
+
+  return '<div class="overlay"><div class="modal" style="max-width:680px;">'+
+    '<div class="modal-head"><h3>'+(isNew?'Add Operator &amp; Permissions':'Edit Operator: '+escapeHtml(u.name))+'</h3><button class="circle-btn" data-act="close-modal">✕</button></div>'+
+    '<form id="userForm"><div class="modal-body" style="max-height:74vh;overflow-y:auto;">'+
       '<input type="hidden" name="id" value="'+(u.id||'')+'">'+
-      field('Full Name *','text','name',u.name,true)+
-      '<div style="margin-top:10px;">'+field('Email Address','email','email',u.email)+'</div>'+
-      '<div class="field" style="margin-top:10px;"><label>Role</label><select name="role">'+roleOpts+'</select></div>'+
-      '<div class="field" style="margin-top:10px;"><label class="checkline"><input type="checkbox" name="active" '+(u.active!==false?'checked':'')+'> Account Active</label></div>'+
-    '</div><div class="modal-foot"><span></span>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">'+
+        field('Full Name *','text','name',u.name,true)+
+        field('Username *','text','username',u.username||'',true)+
+        field('Email Address','email','email',u.email||'')+
+        '<div class="field"><label>'+(isNew?'Password *':'New Password (optional)')+'</label><input type="password" name="password" value="" placeholder="'+(isNew?'Set login password':'Leave blank to keep current password')+'" '+(isNew?'required':'')+' autocomplete="new-password"></div>'+
+        '<div class="field"><label>Role</label><select name="role" onchange="window.applyUserModalRolePreset(this.value)">'+roleOpts+'</select></div>'+
+        '<div class="field" style="display:flex;align-items:flex-end;padding-bottom:8px;"><label class="checkline"><input type="checkbox" name="active" '+(u.active!==false?'checked':'')+'> Account Active</label></div>'+
+      '</div>'+
+      '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-card);">'+
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">'+
+          '<div><div style="font-size:13px;font-weight:700;color:var(--text-main);">Feature Permissions</div>'+
+          '<div style="font-size:11px;color:var(--text-muted);">Enable or disable individual pages and actions for this operator.</div></div>'+
+          '<div id="userFeatQuickBtns" style="display:'+(isAdmin?'none':'flex')+';gap:6px;">'+
+            '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="user-features-all">Enable All</button>'+
+            '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="user-features-none">Disable All</button>'+
+            '<button type="button" class="btn-pill btn-pill-secondary btn-pill-sm" data-act="user-features-role">Role Defaults</button>'+
+          '</div>'+
+        '</div>'+
+        '<div id="userAdminFeatNote" style="display:'+(isAdmin?'block':'none')+';padding:8px 12px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.28);font-size:12px;color:#34d399;margin-bottom:10px;">'+
+          'Admin accounts automatically have unrestricted access to all pages and operational actions.'+
+        '</div>'+
+        '<div id="userFeaturesMatrix" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">'+matrixHtml+'</div>'+
+      '</div>'+
+    '</div><div class="modal-foot" style="justify-content:space-between;">'+
+      (canDeleteThis ? '<button type="button" class="btn-pill btn-pill-secondary" data-act="delete-user" data-id="'+u.id+'" style="color:#f87171;border-color:rgba(248,113,113,0.35);">Delete Operator</button>' : '<span></span>')+
       '<div style="display:flex;gap:10px;">'+
         '<button type="button" class="btn-pill btn-pill-secondary" data-act="close-modal">Cancel</button>'+
-        '<button type="submit" class="btn-pill btn-pill-primary">'+(isNew?'Add Operator':'Save')+'</button>'+
+        '<button type="submit" class="btn-pill btn-pill-primary">'+(isNew?'Add Operator':'Save Changes')+'</button>'+
       '</div>'+
     '</div></form></div></div>';
 }
@@ -15693,6 +16871,24 @@ function applyFieldToAllFcls(containerId, fieldName){
 function bootEvents(){
   var app = document.getElementById('app');
 
+  document.addEventListener('click', function(e){
+    if(state.profileMenuOpen){
+      var wrap = document.getElementById('profileMenuWrap');
+      if(wrap && !wrap.contains(e.target)){
+        state.profileMenuOpen = false;
+        var pm = document.getElementById('profileMenuPopover');
+        if(pm) pm.style.display = 'none';
+      }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && state.profileMenuOpen){
+      state.profileMenuOpen = false;
+      var pm = document.getElementById('profileMenuPopover');
+      if(pm) pm.style.display = 'none';
+    }
+  });
+
   app.addEventListener('click', function(e){
     var t = e.target.closest('[data-act]');
     if(!t) return;
@@ -15881,6 +17077,12 @@ function bootEvents(){
         applyFieldToAllFcls(id, fld);
         break;
       case 'toggle-theme': toggleTheme(); break;
+      case 'set-color-theme': setColorTheme(id); break;
+      case 'toggle-profile-menu':
+        state.profileMenuOpen = !state.profileMenuOpen;
+        var pmEl = document.getElementById('profileMenuPopover');
+        if(pmEl) pmEl.style.display = state.profileMenuOpen ? 'block' : 'none';
+        break;
       case 'set-theme': setTheme(id); break;
       case 'set-bg-style': setBgStyle(id); break;
       case 'set-chart-range':
@@ -15925,15 +17127,25 @@ function bootEvents(){
         var bd = document.getElementById('sidebarMobileBackdrop');
         if(sb) sb.classList.remove('mobile-open');
         if(bd) bd.classList.remove('show');
+        if(id === 'containers' && !hasFeature('containers') && !hasFeature('clearance')){
+          showToast('You do not have permission to access Containers.');
+          break;
+        }
+        if(id !== 'containers'){
+          var navAllowed = (id === 'users') ? can('manageUsers') : (id === 'audit' ? can('auditView') : (id === 'settings' ? can('settings') : hasFeature(id)));
+          if(!navAllowed){ showToast('Permission required for this section.'); break; }
+        }
         state.view = id;
         state.selectedContainerIds = [];
         if(id === 'containers'){
-          state.containerSubView = 'transit';
+          state.containerSubView = (!hasFeature('containers') && hasFeature('clearance')) ? 'clearance' : 'transit';
         }
         render();
         break;
       case 'switch-container-subview':
         var subview = t.getAttribute('data-subview') || 'transit';
+        if(subview === 'clearance' && !hasFeature('clearance')){ showToast('Permission required for Pending Clearance.'); break; }
+        if(subview !== 'clearance' && !hasFeature('containers')){ showToast('Permission required for Containers Ledger.'); break; }
         state.containerSubView = subview;
         state.selectedContainerIds = [];
         state.view = 'containers';
@@ -15941,6 +17153,7 @@ function bootEvents(){
         break;
       case 'login-as': loginAs(id); break;
       case 'logout':
+        state.profileMenuOpen = false;
         state.currentUser = null;
         storageSet(CURRENTUSER_KEY, null);
         if(window.PANAMEX_PHP_BACKEND){
@@ -15973,8 +17186,9 @@ function bootEvents(){
       case 'forgot-pwd':
         alert('Panamex Port Terminal IT Security:\n\nTo reset your operator password, contact the IT Administrator at:\nit.support@panamex.com.pg or internal port extension #402.');
         break;
-      case 'open-add-container': state.modal = {type:'container', id:null, mode:'single'}; render(); break;
+      case 'open-add-container': if(!can('edit')){ showToast('Permission denied.'); break; } state.modal = {type:'container', id:null, mode:'single'}; render(); break;
       case 'open-import-excel':
+        if(!can('import')){ showToast('Import Excel permission is disabled for your account.'); break; }
         var directInp = document.getElementById('directExcelFileInput');
         if(!directInp){
           directInp = document.createElement('input');
@@ -16199,6 +17413,13 @@ function bootEvents(){
       case 'close-modal': state.modal = null; render(); break;
       case 'open-add-user': state.modal = {type:'user', id:null}; render(); break;
       case 'edit-user': state.modal = {type:'user', id:id}; render(); break;
+      case 'delete-user': deleteUser(id); break;
+      case 'user-features-all': setUserModalFeaturesAll(true); break;
+      case 'user-features-none': setUserModalFeaturesAll(false); break;
+      case 'user-features-role':
+        var rSel = document.querySelector('#userForm select[name="role"]');
+        if(rSel) applyUserModalRolePreset(rSel.value);
+        break;
       case 'audit-detail': state.modal = {type:'auditDetail', id:id}; render(); break;
       case 'sort': setSort(id); break;
       case 'clear-filters':
@@ -16207,9 +17428,17 @@ function bootEvents(){
         render();
         break;
       case 'gen-report': generateReport(); break;
-      case 'export-containers-xlsx': exportContainersExcel(filteredContainers()); break;
-      case 'export-report-xlsx': exportReportExcel(); break;
-      case 'export-report-pdf': exportReportPdf(); break;
+      case 'set-report-preset':
+        state.reportState.periodType = id || 'monthly';
+        if(id === 'custom'){
+          renderContentOnly();
+        } else {
+          generateReport();
+        }
+        break;
+      case 'export-containers-xlsx': if(!can('export')){ showToast('Export permission is disabled for your account.'); break; } exportContainersExcel(filteredContainers()); break;
+      case 'export-report-xlsx': if(!can('export')){ showToast('Export permission is disabled for your account.'); break; } exportReportExcel(); break;
+      case 'export-report-pdf': if(!can('export')){ showToast('Export permission is disabled for your account.'); break; } exportReportPdf(); break;
       case 'mark-email-sent': markEmailSent(id); break;
       case 'reset-demo': resetDemo(); break;
       case 'clear-data': clearData(); break;
@@ -16809,7 +18038,7 @@ function submitContainerForm(form){
       var freeDays = fd.get('freeDays') || 21;
       var raw = fd.get('containerNumbers') || '';
 
-      if(!invoiceNo){ showToast('Invoice # is required.'); return; }
+      if(!invoiceNo){ if(window.switchContainerModalStageTab) window.switchContainerModalStageTab(1); showToast('Invoice # is required.'); return; }
       var pieces = raw.split(/[\r\n,;]+/).map(function(s){return s.trim();}).filter(Boolean);
       var seen = {}, clean = [];
       pieces.forEach(function(n){
@@ -16880,7 +18109,7 @@ function submitContainerForm(form){
     var rawLoadPort = (fd.get('loadPort')||'').trim();
     var rawDischargePort = (fd.get('dischargePort')||'').trim();
 
-    if(!rawInvoiceNo){ showToast('Invoice # is required.'); return; }
+    if(!rawInvoiceNo){ if(window.switchContainerModalStageTab) window.switchContainerModalStageTab(1); showToast('Invoice # is required.'); return; }
 
     var containerVal = rawContainerNo || (existingItem ? (existingItem.containerNo || '') : '');
     var stage2Moved = existingItem ? !!existingItem.stage2Moved : (!!(rawJobNo || containerVal));
@@ -17054,22 +18283,53 @@ function submitContainerForm(form){
 
 function submitUserForm(form){
   var fd = new FormData(form);
-  var id = fd.get('id');
+  var id = (fd.get('id') || '').trim();
+  var name = (fd.get('name') || '').trim();
+  var username = (fd.get('username') || '').trim().toLowerCase().replace(/\s+/g, '.');
+  var email = (fd.get('email') || '').trim();
+  var password = (fd.get('password') || '').trim();
+  var role = normalizeRoleName(fd.get('role') || ROLES.STAFF);
+  var active = fd.get('active') === 'on';
+
+  if(!name){ showToast('Full name is required.'); return; }
+  if(!username){ showToast('Username is required.'); return; }
+  if(!id && !password){ showToast('Password is required for new operator.'); return; }
+
+  var dup = state.users.some(function(u){
+    return u.id !== id && ((u.username || '').toLowerCase() === username);
+  });
+  if(dup){ showToast('Username "' + username + '" is already in use.'); return; }
+
+  var features = {};
+  if(role === ROLES.ADMIN){
+    features = getDefaultFeaturesForRole(ROLES.ADMIN);
+  } else {
+    FEATURE_DEFS.forEach(function(f){
+      features[f.key] = fd.get('feat_' + f.key) === 'on';
+    });
+  }
+
+  var existing = id ? state.users.filter(function(u){ return u.id === id; })[0] : null;
   var data = {
     id: id || null,
-    name: fd.get('name').trim(),
-    email: fd.get('email').trim(),
-    role: fd.get('role'),
-    active: fd.get('active')==='on',
-    memoji: '👨🏽‍💼'
+    name: name,
+    username: username,
+    email: email,
+    role: role,
+    active: active,
+    features: features,
+    memoji: existing && existing.memoji ? existing.memoji : (role===ROLES.ADMIN?'🧔🏻‍♂️':(role===ROLES.MANAGER?'👩🏼‍💼':'👨🏾‍💻'))
   };
-  if(!data.name){ showToast('Name is required.'); return; }
+  if(password){
+    data.password = password;
+  }
   saveUser(data, !id);
 }
 
 var _loginInFlight = false;
 function completeLoginSuccess(u, remember){
   state.currentUser = u;
+  ensurePermittedView();
   if(remember){
     storageSet(CURRENTUSER_KEY, u.id);
   } else {

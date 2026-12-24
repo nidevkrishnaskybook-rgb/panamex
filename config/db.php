@@ -167,26 +167,6 @@ if (!function_exists('seedDefaultUsersIfEmpty')) {
                 'role' => 'admin',
                 'active' => 1,
                 'memoji' => '🧔🏻‍♂️'
-            ],
-            [
-                'id' => 'usr_mgr',
-                'username' => 'manager',
-                'name' => 'Sarah Kila (Shipping Lead)',
-                'email' => 's.kila@panamex.com.pg',
-                'password' => password_hash('manager123', PASSWORD_DEFAULT),
-                'role' => 'manager',
-                'active' => 1,
-                'memoji' => '👩🏼‍💼'
-            ],
-            [
-                'id' => 'usr_staff',
-                'username' => 'staff',
-                'name' => 'Peter Kaupa (Yard Ops)',
-                'email' => 'p.kaupa@panamex.com.pg',
-                'password' => password_hash('staff123', PASSWORD_DEFAULT),
-                'role' => 'staff',
-                'active' => 1,
-                'memoji' => '👨🏾‍💻'
             ]
         ];
 

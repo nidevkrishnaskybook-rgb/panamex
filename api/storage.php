@@ -439,9 +439,11 @@ if ($method === 'POST') {
                             memoji = VALUES(memoji),
                             raw_data = VALUES(raw_data)");
 
+                    $ids = [];
                     foreach ($value as $u) {
                         if (!is_array($u) || empty($u['id'])) continue;
                         $uid = $u['id'];
+                        $ids[] = $uid;
                         $rawPass = isset($u['password']) ? trim((string)$u['password']) : '';
                         if ($rawPass !== '') {
                             $pwInfo = password_get_info($rawPass);
@@ -464,6 +466,11 @@ if ($method === 'POST') {
                             ':memoji' => $u['memoji'] ?? '👤',
                             ':raw_data' => json_encode($safeRaw, JSON_UNESCAPED_UNICODE)
                         ]);
+                    }
+                    if (count($ids) > 0) {
+                        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+                        $delStmt = $pdo->prepare("DELETE FROM users WHERE id NOT IN ($placeholders)");
+                        $delStmt->execute($ids);
                     }
                     $pdo->commit();
                 }

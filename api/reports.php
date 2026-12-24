@@ -43,7 +43,26 @@ $whereSql = '1=1';
 $params = [];
 $label = 'All Time (Full Fleet)';
 
-if ($periodType === 'monthly') {
+if ($periodType === 'today') {
+    $d = date('Y-m-d');
+    $whereSql = "`{$dateCol}` BETWEEN :start AND :end";
+    $params = [':start' => $d, ':end' => $d];
+    $label = 'Today (' . date('d M Y', strtotime($d)) . ')';
+} elseif ($periodType === 'yesterday') {
+    $d = date('Y-m-d', strtotime('-1 day'));
+    $whereSql = "`{$dateCol}` BETWEEN :start AND :end";
+    $params = [':start' => $d, ':end' => $d];
+    $label = 'Yesterday (' . date('d M Y', strtotime($d)) . ')';
+} elseif ($periodType === 'custom') {
+    $rawFrom = trim((string)($_GET['dateFrom'] ?? ''));
+    $rawTo = trim((string)($_GET['dateTo'] ?? $rawFrom));
+    $start = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-m-d');
+    $end = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo) ? $rawTo : $start;
+    if ($start > $end) { $tmp = $start; $start = $end; $end = $tmp; }
+    $whereSql = "`{$dateCol}` BETWEEN :start AND :end";
+    $params = [':start' => $start, ':end' => $end];
+    $label = date('d M Y', strtotime($start)) . ' – ' . date('d M Y', strtotime($end));
+} elseif ($periodType === 'monthly') {
     $start = sprintf('%04d-%02d-01', $year, $month);
     $end = date('Y-m-t', strtotime($start));
     $whereSql = "`{$dateCol}` BETWEEN :start AND :end";
