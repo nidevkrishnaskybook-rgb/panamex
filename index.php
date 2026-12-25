@@ -16,8 +16,13 @@ $sessionUserId = $_SESSION['panamex_current_user_id'] ?? null;
 if ($dbConfigured) {
     try {
         require_once __DIR__ . '/config/db.php';
-        $pdo = getDbConnection();
-        seedDefaultUsersIfEmpty($pdo);
+        if (!isDbConfigured()) {
+            $dbConfigured = false;
+            $dbError = 'Hostinger MySQL password not configured in config/config.local.php or config/config.php.';
+        } else {
+            $pdo = getDbConnection();
+            seedDefaultUsersIfEmpty($pdo);
+        }
     } catch (Exception $e) {
         $dbConfigured = false;
         $dbError = $e->getMessage();
@@ -35,6 +40,7 @@ $html = file_get_contents(__DIR__ . '/index.html');
 $dbStatusScript = "<script>
   window.PANAMEX_PHP_BACKEND = true;
   window.PANAMEX_DB_CONNECTED = " . ($dbConfigured ? 'true' : 'false') . ";
+  window.PANAMEX_DB_ERROR = " . json_encode($dbError) . ";
   window.PANAMEX_SESSION_USER_ID = " . json_encode($sessionUserId) . ";
   window.PANAMEX_SECURITY = {
     csrfToken: " . json_encode($csrfToken) . ",

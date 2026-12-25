@@ -16,7 +16,7 @@ if (!isDbConfigured()) {
     http_response_code(503);
     echo json_encode([
         'status' => 'not_configured',
-        'error' => 'Database not configured. Please visit install.php to complete setup.'
+        'error' => 'Hostinger MySQL password not configured. Create config/config.local.php or set db_pass in config/config.php.'
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }

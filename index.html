@@ -6502,6 +6502,14 @@ function storageGet(key){
       return res.json();
     })
     .then(function(data){
+      if(window.PANAMEX_PHP_BACKEND && window.PANAMEX_DB_CONNECTED){
+        if(data !== null && data !== undefined){
+          try {
+            if(window.localStorage) window.localStorage.setItem(key, JSON.stringify(data));
+          } catch(e){}
+        }
+        return data;
+      }
       if(data !== null && data !== undefined){
         try {
           if(window.localStorage) window.localStorage.setItem(key, JSON.stringify(data));
@@ -9647,12 +9655,19 @@ function renderPanamexEmblemSvg(px){
 function renderLogin(){
   var isDark = state.theme === 'dark';
 
-  var errorAlert = state.loginError ? (
+  var dbWarnAlert = (window.PANAMEX_PHP_BACKEND && !window.PANAMEX_DB_CONNECTED) ? (
+    '<div class="login-alert-banner" style="margin-bottom:12px;">'+
+      '<span style="font-size:14px;">🗄️</span>'+
+      '<span>Server MySQL not connected — running in device-local cache mode. Set MySQL password in <code>config/config.local.php</code> on Hostinger to sync users across devices.</span>'+
+    '</div>'
+  ) : '';
+
+  var errorAlert = dbWarnAlert + (state.loginError ? (
     '<div class="login-alert-banner">'+
       '<span style="font-size:14px;">⚠️</span>'+
       '<span>'+escapeHtml(state.loginError)+'</span>'+
     '</div>'
-  ) : '';
+  ) : '');
 
   var formHtml = '<form id="loginForm" autocomplete="on">'+
     '<div class="login-field">'+
@@ -12447,11 +12462,18 @@ function renderUsers(){
     '</tr>';
   }).join('');
 
+  var dbBanner = (window.PANAMEX_PHP_BACKEND && !window.PANAMEX_DB_CONNECTED)
+    ? '<div style="margin:14px 24px 0;padding:12px 16px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#FCD34D;font-size:12.5px;line-height:1.5;">'+
+        '<strong>⚠️ Server Database Not Connected (Device-Local Cache Active):</strong> Users created here are only stored in this browser until Hostinger MySQL is connected in <code>config/config.local.php</code> (or <code>config/config.php</code>).'+(window.PANAMEX_DB_ERROR ? ' <span style="opacity:0.85;">('+escapeHtml(window.PANAMEX_DB_ERROR)+')</span>' : '')+
+      '</div>'
+    : '';
+
   return '<div class="panel">'+
     '<div class="panel-head">'+
       '<div class="panel-title">Operator Accounts &amp; Feature Permissions <span class="badge-counter">'+state.users.length+'</span></div>'+
       '<button class="btn-pill btn-pill-primary btn-pill-sm" data-act="open-add-user">+ Add Operator</button>'+
     '</div>'+
+    dbBanner+
     '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Enabled Features</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<div style="padding:18px 24px;border-top:1px solid var(--border-card);font-size:12px;color:var(--text-muted);">'+
       'Only the Admin account is provisioned by default. Create <strong>Manager</strong> or <strong>Staff</strong> operator accounts and enable or disable individual pages and actions per operator.'+
